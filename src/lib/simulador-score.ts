@@ -396,12 +396,12 @@ export function vereditoDo(args: {
 
   // 2. Nota abaixo da meta de conversão local.
   if (nota !== null && nota < 4.7) {
-    return `A nota de ${nome} (${notaTexto}★) está abaixo da meta de conversão local (4,7★). Isso afasta clientes antes mesmo da ligação.`;
+    return `A nota de ${nome} (${notaTexto}★) está abaixo da meta de conversão local (4,7★). Isso afasta clientes antes mesmo do primeiro contato.`;
   }
 
   // 3. Já está no Top 3: o trabalho passa a ser proteger a posição.
   if (estaNoTop3) {
-    return `${nome} já está no Top 3. O foco agora é proteger a posição e transformar visibilidade em ligações.`;
+    return `${nome} já está no Top 3. O foco agora é proteger a posição e transformar visibilidade em clientes.`;
   }
 
   // 4. Nota boa e volume acima da média, mas fora do Top 3.

@@ -209,8 +209,8 @@ export const CTA_FINAL = {
 / Textos da tela de resultado da auditoria. */
 export const RESULTADO = {
   eyebrow: "Diagnóstico rápido · Google Meu Negócio",
-  posicaoFrase: "Quem está fora do Top 3 recebe a menor parte das ligações.",
-  posicaoFraseTop3: "Os 3 primeiros recebem a maior parte das ligações. O trabalho agora é manter a posição.",
+  posicaoFrase: "Quem está fora do Top 3 recebe a menor parte dos clientes.",
+  posicaoFraseTop3: "Os 3 primeiros recebem a maior parte dos clientes. O trabalho agora é manter a posição.",
   concorrentesTitulo: "Quem está na sua frente",
   categoriaAviso: {
     titulo: "Esses concorrentes não são do seu ramo?",

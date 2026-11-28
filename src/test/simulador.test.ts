@@ -254,7 +254,7 @@ describe("Simulador — veredito", () => {
         semComparavel: false,
       }),
     ).toBe(
-      "A nota de Salão Bela Vida (4,2★) está abaixo da meta de conversão local (4,7★). Isso afasta clientes antes mesmo da ligação.",
+      "A nota de Salão Bela Vida (4,2★) está abaixo da meta de conversão local (4,7★). Isso afasta clientes antes mesmo do primeiro contato.",
     );
   });
 
@@ -268,7 +268,7 @@ describe("Simulador — veredito", () => {
         posicao: 2,
         semComparavel: false,
       }),
-    ).toBe("Ótica Vista já está no Top 3. O foco agora é proteger a posição e transformar visibilidade em ligações.");
+    ).toBe("Ótica Vista já está no Top 3. O foco agora é proteger a posição e transformar visibilidade em clientes.");
   });
 
   it("diz que falta visibilidade quando nota e volume estão bons mas a posição não", () => {
