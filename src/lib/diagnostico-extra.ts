@@ -51,6 +51,15 @@ export type RespostaIa = { pergunta: string; buscaWeb: boolean; texto: string };
 const MODELO_IA = "claude-haiku-5-5";
 
 /**
+ * Sem isto a resposta vinha cheia de avisos e descrições longas, e o trecho cortava a lista.
+ * Com a lista direta, o resultado parece o que o cliente vê numa IA e cabe inteiro no relatório.
+ */
+const INSTRUCOES_IA = `Você responde como um assistente de IA responderia a um cliente no Brasil que quer contratar ou comprar algo.
+Pesquise na web antes de responder. Responda só com uma lista numerada de 3 a 5 empresas reais que atendem nessa cidade, no formato:
+1. Nome da empresa — motivo da indicação em até 15 palavras
+Use o nome como aparece no Google ou no site da empresa. Sem introdução, sem avisos e sem conclusão.`;
+
+/**
  * Faz a pergunta que um cliente faria ao Claude, sempre pesquisando na web (sem busca,
  * a IA inventa empresas). Roda em paralelo com as buscas do Google. Sem ANTHROPIC_API_KEY
  * o bloco fica fora do relatório.
@@ -65,6 +74,7 @@ export async function perguntarIa(segmento: string, cidade: string): Promise<Res
       model: MODELO_IA,
       max_tokens: 2_000,
       output_config: { effort: "low" },
+      system: INSTRUCOES_IA,
       // Até 2 buscas por diagnóstico: cada uma é cobrada à parte.
       tools: [{ type: "web_search_20250305", name: "web_search", max_uses: 2, user_location: { type: "approximate", country: "BR", timezone: "America/Sao_Paulo" } }],
       messages: [{ role: "user", content: pergunta }],
@@ -89,7 +99,7 @@ export function montarIa(r: RespostaIa, nome: string, concorrentes: string[]): S
     buscaWeb: r.buscaWeb,
     citado: citaEmpresa(r.texto, nome),
     concorrentesCitados: concorrentes.filter((c) => citaEmpresa(r.texto, c)),
-    trecho: r.texto.length > 700 ? `${r.texto.slice(0, 700).trimEnd()}…` : r.texto,
+    trecho: r.texto.length > 900 ? `${r.texto.slice(0, 900).trimEnd()}…` : r.texto,
   };
 }
 
