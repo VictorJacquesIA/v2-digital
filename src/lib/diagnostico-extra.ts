@@ -50,6 +50,9 @@ export type RespostaIa = { pergunta: string; buscaWeb: boolean; texto: string };
 /** Modelo mais barato da Anthropic: o teste só precisa pesquisar e listar nomes. */
 const MODELO_IA = "claude-haiku-5-5";
 
+/** Suba ao mudar INSTRUCOES_IA: diagnósticos salvos com versão anterior são refeitos. */
+export const VERSAO_IA = 2;
+
 /**
  * Sem isto a resposta vinha cheia de avisos e descrições longas, e o trecho cortava a lista.
  * Com a lista direta, o resultado parece o que o cliente vê numa IA e cabe inteiro no relatório.
@@ -96,6 +99,7 @@ export function montarIa(r: RespostaIa, nome: string, concorrentes: string[]): S
   return {
     pergunta: r.pergunta,
     ia: "Claude",
+    versao: VERSAO_IA,
     buscaWeb: r.buscaWeb,
     citado: citaEmpresa(r.texto, nome),
     concorrentesCitados: concorrentes.filter((c) => citaEmpresa(r.texto, c)),

@@ -1,7 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { POSICAO_MAXIMA, buildReport, ehRedeSocial, extrairUf, limparTermo, mesmoSegmento, palpiteDoTermo, segmentoDoNegocio, extrairCidade, type PlaceLike, type SimBusca, type SimReport } from "./simulador-score";
 import { CAMPOS_DETALHE, MASK_LISTA, google, listar } from "./google-places";
-import { checarSite, montarIa, perguntarIa } from "./diagnostico-extra";
+import { checarSite, montarIa, perguntarIa, VERSAO_IA } from "./diagnostico-extra";
 import { CAPTURA_FALHOU, capturarWhatsApp, limparNome, WHATSAPP_INVALIDO, whatsappValido, abreNovoCiclo } from "./lead";
 
 export type SimResultado =
@@ -348,8 +348,9 @@ export const analisarPerfil = createServerFn({ method: "POST" })
         .maybeSingle();
       // Só reaproveita se a busca for a mesma: outro termo é outra comparação.
       const mesmoTermo = (r: SimReport) => (r.procura ?? "").toLowerCase() === termo.toLowerCase();
-      // Salvo sem o teste de IA (feito antes da chave do Claude, ou a IA falhou): refaz para tentar de novo.
-      const temIaSeDer = (r: SimReport) => Boolean(r.ia?.buscaWeb) || !process.env["ANTHROPIC_API_KEY"]?.trim();
+      // Salvo sem o teste de IA (antes da chave do Claude, ou a IA falhou) ou com instruções antigas: refaz.
+      const temIaSeDer = (r: SimReport) =>
+        (Boolean(r.ia?.buscaWeb) && r.ia?.versao === VERSAO_IA) || !process.env["ANTHROPIC_API_KEY"]?.trim();
       const anterior = salvo?.relatorio as unknown as SimReport | undefined;
       if (salvo && anterior && Date.now() - new Date(salvo.created_at).getTime() < FIXO_MS && mesmoTermo(anterior) && temIaSeDer(anterior)) {
         const relatorio = salvo.relatorio as unknown as SimReport;

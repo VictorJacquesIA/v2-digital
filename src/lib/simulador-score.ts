@@ -41,6 +41,8 @@ export type SimIa = {
   concorrentesCitados: string[];
   /** Começo da resposta, sem formatação. */
   trecho: string;
+  /** Versão das instruções dadas à IA. Relatório salvo com versão antiga é refeito. */
+  versao?: number;
 };
 
 /** Checagem do site cadastrado no perfil. null = não deu para conferir. */
