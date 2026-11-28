@@ -6,7 +6,16 @@ import { AUDITORIA, RESULTADO } from "@/lib/content";
 import { CAPTURA_FALHOU, NOME_INVALIDO, WHATSAPP_INVALIDO, nomeValido, whatsappValido } from "@/lib/lead";
 import { analisarPerfil, sugerirEmpresas, type SimResultado, type Sugestao } from "@/lib/simulador.functions";
 
-export const EMPRESA_INVALIDA = "Escolha sua empresa na lista ou cole o link do Google Maps.";
+/** "Pizzaria" e "pizzaria delivery" contam como o mesmo ramo; "frango assado" e "Delivery", não. */
+function mesmaPalavra(a: string, b: string): boolean {
+  const palavras = (s: string) =>
+    s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").split(/\s+/).filter((p) => p.length > 3);
+  const pa = palavras(a);
+  const pb = new Set(palavras(b));
+  return pa.some((p) => pb.has(p));
+}
+
+export const EMPRESA_INVALIDA ="Escolha sua empresa na lista ou cole o link do Google Maps.";
 
 function novaSessao(): string {
   return typeof crypto !== "undefined" && "randomUUID" in crypto
@@ -385,7 +394,7 @@ export function Relatorio({ r, token }: { r: SimReport; token?: string | undefin
       ) : null}
 
       {r.buscaUsada && r.top3.length > 0 ? (
-        <div className="sim-bloco">
+        <div className="sim-bloco sim-bloco-comp">
           <h4 className="sim-bloco-titulo">{RESULTADO.concorrentesTitulo}</h4>
           <div className="site-table-wrap">
             <table className="v2-table sim-table sim-comp">
@@ -440,6 +449,24 @@ export function Relatorio({ r, token }: { r: SimReport; token?: string | undefin
                 )}
               </tbody>
             </table>
+          </div>
+          {/* Concorrentes fora do ramo quase sempre vêm de categoria errada no perfil. */}
+          <div className="sim-aviso-categoria">
+            <strong>{RESULTADO.categoriaAviso.titulo}</strong>
+            <p>
+              {r.procura && r.categoria && !mesmaPalavra(r.procura, r.categoria)
+                ? RESULTADO.categoriaAviso.diferente(r.procura, r.categoria)
+                : RESULTADO.categoriaAviso.texto}
+            </p>
+            <p className="sim-aviso-categoria-atual">
+              {r.categoria ? (
+                <>
+                  {RESULTADO.categoriaAviso.hoje} <b>{r.categoria}</b>
+                </>
+              ) : (
+                RESULTADO.categoriaAviso.semCategoria
+              )}
+            </p>
           </div>
         </div>
       ) : null}
@@ -545,7 +572,7 @@ export function Relatorio({ r, token }: { r: SimReport; token?: string | undefin
       ) : null}
 
       {pesam.length > 0 ? (
-        <div className="sim-bloco">
+        <div className="sim-bloco sim-bloco-pesa">
           <h4 className="sim-bloco-titulo">{RESULTADO.pesaTitulo}</h4>
           <ol className="sim-pesa">
             {pesam.map((p, i) => (
@@ -607,6 +634,8 @@ export function Simulador() {
   const [empresa, setEmpresa] = useState<Sugestao | null>(null);
   const [empresaErro, setEmpresaErro] = useState("");
   const [sessao, setSessao] = useState(novaSessao);
+  // O que o cliente digita no Google: vem com um palpite e o dono confirma ou troca.
+  const [termo, setTermo] = useState("");
   const [nome, setNome] = useState("");
   const [nomeErro, setNomeErro] = useState("");
   const [whats, setWhats] = useState("");
@@ -638,8 +667,8 @@ export function Simulador() {
       // gravação falhar, a análise nem roda.
       const r = await chamar({
         data: usarLink
-          ? { mapsUrl, nomeContato: nome, whatsapp: whats }
-          : { placeId: empresa?.placeId ?? "", sessao, businessName: empresa?.nome ?? "", nomeContato: nome, whatsapp: whats },
+          ? { mapsUrl, nomeContato: nome, whatsapp: whats, termo }
+          : { placeId: empresa?.placeId ?? "", sessao, businessName: empresa?.nome ?? "", nomeContato: nome, whatsapp: whats, termo },
       });
       // A sessão de sugestões termina na análise; a próxima busca abre outra.
       setSessao(novaSessao());
@@ -690,6 +719,7 @@ export function Simulador() {
                 escolhida={empresa}
                 onEscolher={(s) => {
                   setEmpresa(s);
+                  setTermo(s?.palpite ?? "");
                   if (s) setEmpresaErro("");
                   else setSessao(novaSessao()); // "Trocar" começa uma busca nova
                 }}
@@ -703,6 +733,18 @@ export function Simulador() {
               ) : null}
             </div>
           )}
+          {empresa || usarLink ? (
+            <Input
+              label={AUDITORIA.termoRotulo}
+              name="termo"
+              placeholder={AUDITORIA.termoExemplo}
+              hint={AUDITORIA.termoAjuda}
+              autoComplete="off"
+              maxLength={60}
+              value={termo}
+              onChange={(e) => setTermo(e.target.value)}
+            />
+          ) : null}
           <Input
             label="Seu nome"
             name="nome"

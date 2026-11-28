@@ -806,18 +806,67 @@ details[open].crm-bloco > summary { margin-bottom: 12px; }
 .diag-publico-topo { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); margin-bottom: var(--space-6); }
 .diag-publico-rodape { margin: var(--space-8) 0 0; font-size: 13px; line-height: 20px; color: var(--ink-muted); }
 
-/* Impressão / Salvar em PDF: só o relatório, sem botões nem barras */
+/* Impressão / Salvar em PDF: documento A4 da V2, sem a moldura do navegador */
+.so-no-pdf { display: none; }
+.sim-comp td.sim-pos { text-align: left; white-space: nowrap; }
+@page { size: A4; margin: 0; }
 @media print {
+  html, body { background: #fff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .v2-header, .v2-footer, .site-proposta, .site-proposta-espaco, .sim-nao-imprimir { display: none !important; }
-  body { background: #fff; }
-  .diag-publico { max-width: none; padding: 0; }
-  .sim-bloco, .sim-metric, tr { break-inside: avoid; }
+  .so-no-pdf { display: block; }
+  /* clone: o respiro de cima e de baixo se repete em cada página */
+  .diag-publico { max-width: none; margin: 0; padding: 12mm 14mm; font-size: 10pt; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+  .diag-pdf-topo { display: flex; align-items: center; justify-content: space-between; padding-bottom: 4mm; margin-bottom: 6mm; border-bottom: 2px solid var(--brand-red); }
+  .diag-pdf-topo img { height: 9mm; width: auto; }
+  .diag-pdf-topo span { font: 600 8pt/1.2 var(--font-display); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-muted); }
+  .sim-report { margin: 0; padding: 0; border: 0; border-radius: 0; background: #fff; }
+  .sim-report-head .site-overline { display: none; }
+  .sim-report-title { font-size: 22pt; line-height: 1.15; margin: 0 0 2mm; }
+  .sim-report-addr { font-size: 9pt; line-height: 1.4; margin: 0; }
+  .sim-veredito { font-size: 11pt; line-height: 1.5; margin: 5mm 0; }
+  .sim-metrics { gap: 4mm; }
+  .sim-metric-label { font-size: 7.5pt; }
+  .sim-metric-value { font-size: 16pt; line-height: 1.2; white-space: nowrap; }
+  .sim-metric-note { font-size: 8.5pt; line-height: 1.4; }
+  .sim-bloco { padding-top: 6mm; margin-top: 0; }
+  .sim-bloco-titulo { font-size: 13pt; margin: 0 0 3mm; break-after: avoid; }
+  .sim-table thead, .sim-pesa-item, .sim-metrics, .sim-hoje, .sim-ia { break-inside: avoid; }
+  .sim-table thead { break-after: avoid; }
+  .sim-hoje { margin-top: 6mm; padding: 5mm 6mm; }
+  .sim-pesa-titulo { font-size: 10.5pt; }
+  .sim-pesa-texto { font-size: 9.5pt; line-height: 1.45; }
+  .sim-table { margin-top: 2mm; }
+  .sim-table th { font-size: 7.5pt; padding-top: 2mm; padding-bottom: 2mm; }
+  .sim-table td { font-size: 9.5pt; line-height: 1.4; padding-top: 2.2mm; padding-bottom: 2.2mm; }
+  .v2-badge { font-size: 7pt; }
+  .sim-ia-trecho { font-size: 9pt; line-height: 1.45; }
+  .sim-alerta { break-inside: avoid; }
+  .diag-pdf-contato { break-inside: avoid; margin-top: 8mm; padding: 5mm 6mm; background: var(--brand-red); color: var(--on-brand); border-radius: var(--radius-md); }
+  .diag-pdf-contato p { margin: 0; font-size: 10.5pt; line-height: 1.5; }
+  .diag-pdf-contato .diag-pdf-contato-titulo { font: 600 14pt/1.3 var(--font-display); margin-bottom: 1mm; }
+  .diag-publico-rodape { font-size: 7.5pt; margin-top: 5mm; }
+  /* Espaçamento enxuto para caber em 2 folhas */
+  .diag-pdf-topo { margin-bottom: 5mm; }
+  .sim-veredito { padding: 3.5mm 5mm; margin: 4mm 0; }
+  .sim-bloco { padding-top: 5mm; }
+  .sim-hoje { padding: 3.5mm 5mm; margin-top: 5mm; }
+  .sim-pesa-item { padding-top: 2.2mm; padding-bottom: 2.2mm; }
+  .sim-table td { padding-top: 1.6mm; padding-bottom: 1.6mm; }
+  .sim-table th { padding-top: 1.4mm; padding-bottom: 1.4mm; }
+  .sim-comp { break-inside: avoid; }
+  .diag-pdf-contato { margin-top: 6mm; }
 }
 
 /* Diagnóstico: alerta de perfil fechado e bloco "Faça hoje" */
 .sim-alerta { margin: var(--space-6) 0; padding: var(--space-4) var(--space-6); background: var(--danger-bg); color: var(--danger); border: 1px solid var(--danger); border-radius: var(--radius-md); }
 .sim-alerta strong { display: block; font: 700 16px/22px var(--font-sans); }
 .sim-alerta p { margin: var(--space-1) 0 0; font-size: 14px; line-height: 20px; color: var(--ink); }
+/* Recado sobre a categoria, logo abaixo dos concorrentes */
+.sim-aviso-categoria { margin-top: var(--space-4); padding: var(--space-4) var(--space-6); background: var(--surface-200); border-left: 3px solid var(--brand-red); border-radius: 0 var(--radius-md) var(--radius-md) 0; }
+.sim-aviso-categoria strong { display: block; font: 700 15px/22px var(--font-sans); color: var(--ink); }
+.sim-aviso-categoria p { margin: var(--space-1) 0 0; font-size: 14px; line-height: 20px; color: var(--ink); }
+.sim-aviso-categoria .sim-aviso-categoria-atual { margin-top: var(--space-2); color: var(--ink-muted); }
+.sim-aviso-categoria-atual b { color: var(--ink); font-weight: 700; }
 .sim-hoje { padding: var(--space-6); background: var(--surface-100); border: 1px solid var(--ink); border-radius: var(--radius-md); }
 
 /* Diagnóstico: teste real na IA */
@@ -872,4 +921,47 @@ details[open].crm-bloco > summary { margin-bottom: 12px; }
   .sim-fecho { padding: var(--space-6); }
   .sim-fecho .sim-cta { width: 100%; padding: 0 var(--space-2); }
   .sim-fecho-titulo { font-size: 20px; line-height: 26px; }
+}
+
+/* PDF do diagnóstico: folha 1 resumo, folha 2 detalhes */
+@media print {
+  /* Folha 1 montada com flex e ordem: blocos opcionais (alerta, ações) não deixam buraco */
+  .diag-publico .sim-report { display: flex; flex-wrap: wrap; align-items: stretch; gap: 5mm; }
+  .diag-publico .sim-report > * { flex: 1 1 100%; min-width: 0; order: 10; }
+  .diag-publico .sim-report-head { order: 1; }
+  .diag-publico .sim-alerta { order: 2; margin: 0; }
+  .diag-publico .sim-metrics { display: contents; }
+  .diag-publico .sim-metric { margin: 0; padding: 5mm 6mm; border: 1px solid var(--border); border-radius: var(--radius-md); background: #fff; gap: 1.5mm; min-width: 0; }
+  .diag-publico .sim-metric:nth-child(3) { order: 3; flex: 0 0 calc(40% - 2.5mm); }
+  .diag-publico .sim-veredito { order: 4; flex: 0 0 calc(60% - 2.5mm); }
+  .diag-publico .sim-metric:nth-child(1) { order: 5; flex: 0 0 calc(50% - 2.5mm); }
+  .diag-publico .sim-metric:nth-child(2) { order: 6; flex: 0 0 calc(50% - 2.5mm); }
+  .diag-publico .sim-hoje { order: 7; }
+  /* Nota do perfil: o número que resume tudo, em destaque */
+  .diag-publico .sim-metric:nth-child(3) { background: var(--ink); border-color: var(--ink); color: var(--surface-100); justify-content: center; }
+  .diag-publico .sim-metric:nth-child(3) .sim-metric-label { color: var(--surface-200); }
+  .diag-publico .sim-metric:nth-child(3) .sim-metric-value { font-size: 34pt; line-height: 1; color: var(--surface-100); }
+  .diag-publico .sim-metric:nth-child(3) .sim-metric-note { color: var(--surface-200); }
+  .diag-publico .sim-metric:nth-child(3) .sim-score-bar { height: 2mm; border-radius: 1mm; background: rgb(247 244 235 / .25); }
+  .diag-publico .sim-metric:nth-child(3) .sim-score-bar span { height: 2mm; border-radius: 1mm; background: var(--brand-red); }
+  .diag-publico .sim-veredito { margin: 0; padding: 6mm 7mm; border-left: 0; border-radius: var(--radius-md); font-size: 11.5pt; line-height: 1.55; display: flex; align-items: center; max-width: none; }
+  .diag-publico .sim-hoje { margin: 0; }
+  .diag-publico .sim-report-title { font-size: 26pt; }
+  .diag-publico .sim-report-head { padding-bottom: 1mm; }
+  /* Folha 2: detalhes */
+  .diag-publico .sim-bloco-comp { break-before: page; padding-top: 0; }
+  .diag-publico .sim-bloco-pesa { display: none; }
+  .diag-publico .sim-table th { background: var(--surface-200); padding-left: 2mm; padding-right: 2mm; border-bottom: 0; }
+  .diag-publico .sim-table td { padding-left: 2mm; padding-right: 2mm; }
+  .diag-publico .sim-bloco-titulo { padding-left: 3mm; border-left: 1.2mm solid var(--brand-red); line-height: 1.2; }
+}
+@media print {
+  .diag-publico .sim-aviso-categoria { margin-top: 3mm; padding: 3mm 5mm; break-inside: avoid; border-left-width: 1.2mm; }
+  .diag-publico .sim-aviso-categoria strong { font-size: 10.5pt; line-height: 1.3; }
+  .diag-publico .sim-aviso-categoria p { font-size: 9pt; line-height: 1.4; }
+}
+@media print {
+  /* A nota de rodapé vai dentro da faixa de contato, para o PDF fechar em 2 folhas */
+  .diag-publico .diag-publico-rodape { display: none; }
+  .diag-publico .diag-pdf-contato .diag-pdf-contato-nota { margin-top: 2mm; font-size: 7.5pt; opacity: 0.85; }
 }

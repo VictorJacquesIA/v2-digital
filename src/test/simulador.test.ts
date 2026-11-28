@@ -448,3 +448,24 @@ describe("Cuidados do relatório", () => {
     expect(extrairUf("Sem endereço")).toBeNull();
   });
 });
+
+describe("termo que o cliente digita no Google", () => {
+  it("tira o palpite do nome antes da categoria do Google", async () => {
+    const { palpiteDoTermo } = await import("@/lib/simulador-score");
+    expect(palpiteDoTermo("Frangão Nova Brasilía", ["meal_delivery", "restaurant"])).toBe("frango assado");
+    expect(palpiteDoTermo("Muito Mais Pizza", [])).toBe("pizzaria");
+    expect(palpiteDoTermo("Clínica Sorriso", ["dentist"])).toBe("dentista");
+    expect(palpiteDoTermo("Casa Silva", ["establishment"])).toBe("");
+  });
+
+  it("limpa o termo digitado", async () => {
+    const { limparTermo } = await import("@/lib/simulador-score");
+    expect(limparTermo("  frango   assado!! <b> ")).toBe("frango assado b");
+    expect(limparTermo("x".repeat(80))).toHaveLength(60);
+  });
+
+  it("guarda no relatório o que o dono disse que o cliente procura", () => {
+    const r = buildReport({ alvo: { id: "a", displayName: { text: "Frangão" } }, busca: [], posicao: null, procura: "frango assado" });
+    expect(r.procura).toBe("frango assado");
+  });
+});

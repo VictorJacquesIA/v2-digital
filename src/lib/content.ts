@@ -26,6 +26,9 @@ export const AUDITORIA = {
   apoio:
     "Em 60 segundos você tem uma primeira noção de como está o seu perfil no Google: sua posição no ranking, sua nota frente aos 3 primeiros e o que está faltando para a IA entender o seu negócio. A análise completa, a gente faz junto com você.",
   botao: "Mostrar meu diagnóstico",
+  termoRotulo: "O que o cliente digita no Google para achar você?",
+  termoExemplo: "Ex.: frango assado, dentista, pizzaria",
+  termoAjuda: "Já deixamos um palpite. Confira ou troque: comparamos você com quem aparece nessa busca.",
 } as const;
 
 export const PROBLEMA = {
@@ -198,6 +201,16 @@ export const RESULTADO = {
   eyebrow: "Diagnóstico rápido · Google Meu Negócio",
   posicaoFrase: "Quem está fora do Top 3 recebe a menor parte das ligações.",
   concorrentesTitulo: "Quem está na sua frente",
+  categoriaAviso: {
+    titulo: "Esses concorrentes não são do seu ramo?",
+    texto:
+      "Então vale revisar a categoria do seu perfil no Google. É ela que diz ao Google com quem você disputa: se estiver errada, sua empresa aparece nas buscas erradas e some das buscas certas.",
+    hoje: "Categoria que o Google mostra hoje:",
+    semCategoria: "Hoje o seu perfil não tem uma categoria específica.",
+    /** Quando o que o cliente procura é diferente da categoria do perfil. */
+    diferente: (procura: string, categoria: string) =>
+      `Você é procurado como "${procura}", mas o Google cadastrou sua empresa como "${categoria}". Vale revisar a categoria principal do perfil: é ela que diz ao Google em quais buscas você entra.`,
+  },
   pesaTitulo: "O que mais pesa",
   criteriosTitulo: "Como está cada critério do seu perfil",
   leadChamada: "Quer um plano para melhorar isso?",

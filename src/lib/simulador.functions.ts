@@ -1,5 +1,5 @@
 import { createServerFn } from "@tanstack/react-start";
-import { buildReport, ehRedeSocial, extrairUf, mesmoSegmento, segmentoDoNegocio, extrairCidade, type PlaceLike, type SimBusca, type SimReport } from "./simulador-score";
+import { buildReport, ehRedeSocial, extrairUf, limparTermo, mesmoSegmento, palpiteDoTermo, segmentoDoNegocio, extrairCidade, type PlaceLike, type SimBusca, type SimReport } from "./simulador-score";
 import { CAMPOS_DETALHE, MASK_LISTA, google, listar } from "./google-places";
 import { checarSite, montarIa, perguntarIa } from "./diagnostico-extra";
 import { CAPTURA_FALHOU, capturarWhatsApp, limparNome, WHATSAPP_INVALIDO, whatsappValido, abreNovoCiclo } from "./lead";
@@ -109,7 +109,8 @@ async function completarLead(leadId: string, relatorio: SimReport, businessName:
 /* Sugestões de empresa enquanto a pessoa digita (Autocomplete)        */
 /* ------------------------------------------------------------------ */
 
-export type Sugestao = { placeId: string; nome: string; endereco: string };
+/** `palpite`: o que o cliente provavelmente digita no Google, para o dono confirmar. */
+export type Sugestao = { placeId: string; nome: string; endereco: string; palpite?: string };
 export type SugestoesResultado = { ok: true; sugestoes: Sugestao[] } | { ok: false; erro: string };
 
 const PLACE_ID_VALIDO = /^[A-Za-z0-9_-]{10,300}$/;
@@ -166,7 +167,7 @@ export const sugerirEmpresas = createServerFn({ method: "POST" })
       const json = await google(
         "/v1/places:autocomplete",
         "POST",
-        "suggestions.placePrediction.placeId,suggestions.placePrediction.structuredFormat",
+        "suggestions.placePrediction.placeId,suggestions.placePrediction.structuredFormat,suggestions.placePrediction.types",
         {
           input: data.texto,
           languageCode: "pt-BR",
@@ -176,17 +177,25 @@ export const sugerirEmpresas = createServerFn({ method: "POST" })
         },
       );
       const lista = (json["suggestions"] as Array<{
-        placePrediction?: { placeId?: string; structuredFormat?: { mainText?: { text?: string }; secondaryText?: { text?: string } } };
+        placePrediction?: {
+          placeId?: string;
+          types?: string[];
+          structuredFormat?: { mainText?: { text?: string }; secondaryText?: { text?: string } };
+        };
       }> | undefined) ?? [];
       const sugestoes = lista
         .map((s) => s.placePrediction)
         .filter((p): p is NonNullable<typeof p> => !!p?.placeId && PLACE_ID_VALIDO.test(p.placeId))
         .slice(0, 5)
-        .map((p) => ({
-          placeId: p.placeId!,
-          nome: p.structuredFormat?.mainText?.text ?? "",
-          endereco: p.structuredFormat?.secondaryText?.text ?? "",
-        }));
+        .map((p) => {
+          const nome = p.structuredFormat?.mainText?.text ?? "";
+          return {
+            placeId: p.placeId!,
+            nome,
+            endereco: p.structuredFormat?.secondaryText?.text ?? "",
+            palpite: palpiteDoTermo(nome, p.types ?? []),
+          };
+        });
       return { ok: true, sugestoes };
     } catch (erro) {
       console.error("Falha nas sugestões do Google:", erro);
@@ -195,8 +204,9 @@ export const sugerirEmpresas = createServerFn({ method: "POST" })
   });
 
 export const analisarPerfil = createServerFn({ method: "POST" })
-  .inputValidator((data: { mapsUrl?: string; placeId?: string; sessao?: string; businessName?: string; nomeContato?: string; whatsapp?: string }) => ({
+  .inputValidator((data: { mapsUrl?: string; placeId?: string; sessao?: string; businessName?: string; nomeContato?: string; whatsapp?: string; termo?: string }) => ({
     mapsUrl: String(data?.mapsUrl ?? "").trim(),
+    termo: limparTermo(String(data?.termo ?? "")),
     placeId: PLACE_ID_VALIDO.test(String(data?.placeId ?? "")) ? String(data?.placeId) : "",
     sessao: SESSAO_VALIDA.test(String(data?.sessao ?? "")) ? String(data?.sessao) : "",
     businessName: String(data?.businessName ?? "").trim(),
@@ -271,7 +281,8 @@ export const analisarPerfil = createServerFn({ method: "POST" })
       return { ok: false, erro: "Isso não parece um link do Google Maps. Cole o endereço que começa com https://." };
     }
 
-    const chaveCache = placeEscolhido ? `place:${placeEscolhido}` : `${mapsUrl}|${businessName}`;
+    const termo = data.termo;
+    const chaveCache = `${placeEscolhido ? `place:${placeEscolhido}` : `${mapsUrl}|${businessName}`}|${termo.toLowerCase()}`;
     const guardado = lerCache(chaveCache);
     if (guardado) {
       if (guardado.ok) {
@@ -335,7 +346,9 @@ export const analisarPerfil = createServerFn({ method: "POST" })
         .select("relatorio, created_at")
         .eq("place_id", alvo.id ?? "")
         .maybeSingle();
-      if (salvo && Date.now() - new Date(salvo.created_at).getTime() < FIXO_MS) {
+      // Só reaproveita se a busca for a mesma: outro termo é outra comparação.
+      const mesmoTermo = (r: SimReport) => (r.procura ?? "").toLowerCase() === termo.toLowerCase();
+      if (salvo && Date.now() - new Date(salvo.created_at).getTime() < FIXO_MS && mesmoTermo(salvo.relatorio as unknown as SimReport)) {
         const relatorio = salvo.relatorio as unknown as SimReport;
         const resultado: SimResultado = { ok: true, relatorio };
         gravarCache(chaveCache, resultado);
@@ -346,7 +359,9 @@ export const analisarPerfil = createServerFn({ method: "POST" })
       // 2. Comparar com os concorrentes da cidade. Só a categoria serve de base:
       // buscar pelo próprio nome do negócio devolve ele mesmo, o que não é ranking.
       const cidade = extrairCidade(alvo.formattedAddress);
-      const segmento = segmentoDoNegocio(alvo);
+      // O termo que o dono confirmou manda: a busca já traz o ramo certo, então
+      // não filtra pelo tipo do Google (que pode estar errado no perfil).
+      const segmento = termo ? { rotulo: termo, tipo: "" } : segmentoDoNegocio(alvo);
       const consultaConcorrentes = segmento && cidade ? `${segmento.rotulo} em ${cidade}` : "";
 
       /** Roda uma busca e devolve os 10 primeiros do mesmo segmento (o próprio cliente sempre conta). */
@@ -418,6 +433,7 @@ export const analisarPerfil = createServerFn({ method: "POST" })
         geradoEm: new Date().toISOString(),
         ia,
         siteCheck: ehRedeSocial(alvo.websiteUri) ? null : site,
+        procura: termo,
       });
       const resultado: SimResultado = { ok: true, relatorio };
       gravarCache(chaveCache, resultado);

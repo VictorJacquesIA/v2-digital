@@ -74,6 +74,8 @@ export type SimBusca = {
 export type SimReport = {
   /** Buscas extras (cidade, "melhor", perto da empresa). Ausente em diagnósticos antigos. */
   buscas?: SimBusca[];
+  /** O que o dono disse que o cliente procura no Google. Ausente em diagnósticos antigos. */
+  procura?: string;
   /** Quando o diagnóstico foi gerado (ISO). Ausente em diagnósticos antigos. */
   geradoEm?: string;
   /** O Google marca a empresa como fechada. */
@@ -245,6 +247,56 @@ const SEGMENTO_NOME: [RegExp, string, string][] = [
 
 export type Segmento = { rotulo: string; tipo: string };
 
+/** Palavras do nome que dizem o que o cliente digita no Google (mais específico que a categoria). */
+const PALPITE_NOME: [RegExp, string][] = [
+  [/frang|galeto|assados?\b/i, "frango assado"],
+  [/pizz/i, "pizzaria"],
+  [/burg|lanch/i, "hamburgueria"],
+  [/sushi|japon|temaki/i, "restaurante japonês"],
+  [/a[cç]a[ií]/i, "açaí"],
+  [/sorvet|gelat/i, "sorveteria"],
+  [/churrasc|espet/i, "churrascaria"],
+  [/marmit/i, "marmitaria"],
+  [/padaria|panifica/i, "padaria"],
+  [/confeit|doceria|bolos?\b/i, "confeitaria"],
+  [/barbe/i, "barbearia"],
+  [/sal[aã]o|cabele/i, "salão de beleza"],
+  [/est[eé]tica/i, "clínica de estética"],
+  [/academia|fitness|crossfit/i, "academia"],
+  [/mec[aâ]nic|auto ?center/i, "oficina mecânica"],
+  [/farm[aá]c|drogari/i, "farmácia"],
+  [/[oó]tica/i, "ótica"],
+  [/vet/i, "veterinário"],
+];
+
+/** Tipos do Google que viram termo de busca direto (os mais comuns em pt-BR). */
+const ROTULO_TIPO_PALPITE: Record<string, string> = {
+  pizza_restaurant: "pizzaria", hamburger_restaurant: "hamburgueria", japanese_restaurant: "restaurante japonês",
+  sushi_restaurant: "restaurante japonês", ice_cream_shop: "sorveteria", barber_shop: "barbearia",
+  steak_house: "churrascaria", brazilian_restaurant: "restaurante", pharmacy: "farmácia", drugstore: "farmácia",
+};
+
+/**
+ * Palpite do que o cliente digita no Google para achar a empresa. Vem antes da
+ * análise para o dono confirmar ou trocar. Ordem: nome do negócio (diz o que ele
+ * vende) → tipo do Google → vazio (o dono preenche).
+ */
+export function palpiteDoTermo(nome: string, tipos: string[] = []): string {
+  for (const [re, termo] of PALPITE_NOME) if (re.test(nome)) return termo;
+  for (const [re, rotulo] of SEGMENTO_NOME) if (re.test(nome)) return rotulo;
+  for (const t of tipos) {
+    if (TIPOS_GENERICOS.has(t)) continue;
+    const r = ROTULO_TIPO_PALPITE[t] ?? ROTULO_TIPO[t];
+    if (r) return r;
+  }
+  return "";
+}
+
+/** Termo digitado pelo dono, limpo: só letras, números e espaços, até 60 caracteres. */
+export function limparTermo(bruto: string): string {
+  return bruto.replace(/[^\p{L}\p{N} &'-]+/gu, " ").replace(/\s+/g, " ").trim().slice(0, 60);
+}
+
 /**
  * Segmento usado para achar concorrentes. Ordem de confiança: tipo específico
  * do Google (ex.: general_contractor) → categoria exibida, se não for genérica
@@ -394,6 +446,7 @@ export function buildReport(args: {
   geradoEm?: string;
   ia?: SimIa | null;
   siteCheck?: SimSite | null;
+  procura?: string;
 }): SimReport {
   const { alvo, busca, posicao } = args;
   const buscaUsada = args.buscaUsada?.trim() ?? "";
@@ -566,6 +619,7 @@ export function buildReport(args: {
     ...(args.ia ? { ia: args.ia } : {}),
     ...(args.siteCheck ? { siteCheck: args.siteCheck } : {}),
     ...(args.buscas && args.buscas.length > 0 ? { buscas: args.buscas } : {}),
+    ...(args.procura ? { procura: args.procura } : {}),
     ...(args.geradoEm ? { geradoEm: args.geradoEm } : {}),
     nome,
     endereco,
