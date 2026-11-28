@@ -9,7 +9,7 @@ export const HERO = {
   eyebrow: "Google Meu Negócio + Busca por IA",
   titulo: "Seja a primeira empresa que o Google e a IA recomendam na sua cidade.",
   subtitulo:
-    "Antes de escolher, seu cliente pergunta ao Google, ao ChatGPT e às outras IAs. A V2 faz a sua empresa ser a resposta: perfil completo, informação certa em todo lugar e mais gente ligando e chamando no WhatsApp, sem depender só de anúncio.",
+    "Antes de escolher, seu cliente pergunta ao Google, ao ChatGPT e às outras IAs. Se a sua empresa não aparece, ele chama quem aparece. A V2 cuida do que o Google e as IAs leem para indicar alguém: perfil completo, informação certa em todo lugar e avaliações de verdade.",
   acaoPrincipal: "Fazer o diagnóstico rápido grátis",
   acaoSecundaria: "Prefiro falar no WhatsApp",
   confianca: [
