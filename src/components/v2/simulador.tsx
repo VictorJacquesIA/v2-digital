@@ -504,7 +504,8 @@ export function Relatorio({ r, token }: { r: SimReport; token?: string | undefin
         </div>
       ) : null}
 
-      {r.ia ? (
+      {/* Respostas sem busca na web (relatórios antigos) podem citar empresas inventadas: não mostra. */}
+      {r.ia?.buscaWeb ? (
         <div className="sim-bloco">
           <h4 className="sim-bloco-titulo">O que a IA respondeu</h4>
           <div className="sim-ia">
@@ -524,8 +525,7 @@ export function Relatorio({ r, token }: { r: SimReport; token?: string | undefin
             </div>
             <blockquote className="sim-ia-trecho">{r.ia.trecho}</blockquote>
             <p className="sim-metric-note">
-              Resposta do {r.ia.ia}, a IA do Google, no momento do diagnóstico
-              {r.ia.buscaWeb ? ", consultando a web" : ", com o que ela já sabe"}. O ChatGPT e as outras IAs podem responder diferente,
+              Resposta do {r.ia.ia} no momento do diagnóstico, pesquisando na web. O ChatGPT e as outras IAs podem responder diferente,
               mas costumam usar as mesmas fontes: perfil do Google, site e avaliações.
             </p>
           </div>

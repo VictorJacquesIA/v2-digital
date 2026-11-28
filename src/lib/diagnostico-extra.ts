@@ -1,10 +1,10 @@
 /*
  * Checagens extras do diagnóstico (Pacote 2), só no servidor:
- * - teste real na IA: pergunta ao Gemini o que um cliente perguntaria e vê se a empresa aparece;
+ * - teste real na IA: pergunta ao Claude (pesquisando na web) o que um cliente perguntaria e vê se a empresa aparece;
  * - checagem do site: segurança, celular, telefone igual ao do Google, dados para IAs e velocidade.
  * Nada aqui pode travar o diagnóstico: qualquer falha devolve null e o bloco some do relatório.
  */
-import { chaveGemini, gerarTextoGemini } from "./gemini";
+import Anthropic from "@anthropic-ai/sdk";
 import type { SimIa, SimSite } from "./simulador-score";
 
 /** Minúsculas, sem acento e sem pontuação, para comparar nomes. */
@@ -47,14 +47,34 @@ function limparMarkdown(t: string): string {
 /** Resposta crua da IA; a comparação com os concorrentes é feita depois das buscas. */
 export type RespostaIa = { pergunta: string; buscaWeb: boolean; texto: string };
 
-/** Faz a pergunta que um cliente faria. Roda em paralelo com as buscas do Google. */
+/** Modelo mais barato da Anthropic: o teste só precisa pesquisar e listar nomes. */
+const MODELO_IA = "claude-haiku-5-5";
+
+/**
+ * Faz a pergunta que um cliente faria ao Claude, sempre pesquisando na web (sem busca,
+ * a IA inventa empresas). Roda em paralelo com as buscas do Google. Sem ANTHROPIC_API_KEY
+ * o bloco fica fora do relatório.
+ */
 export async function perguntarIa(segmento: string, cidade: string): Promise<RespostaIa | null> {
-  const chave = chaveGemini();
+  const chave = process.env["ANTHROPIC_API_KEY"]?.trim();
   if (!chave || !segmento || !cidade) return null;
   const pergunta = `Quais as melhores opções de ${segmento} em ${cidade}? Indique de 3 a 5, com o nome de cada uma.`;
   try {
-    const { texto, buscaWeb } = await gerarTextoGemini(chave, pergunta, 15_000);
-    return { pergunta, buscaWeb, texto: limparMarkdown(texto) };
+    const client = new Anthropic({ apiKey: chave, timeout: 25_000, maxRetries: 0 }); // cabe nos 60 s da função
+    const r = await client.messages.create({
+      model: MODELO_IA,
+      max_tokens: 2_000,
+      output_config: { effort: "low" },
+      // Até 2 buscas por diagnóstico: cada uma é cobrada à parte.
+      tools: [{ type: "web_search_20250305", name: "web_search", max_uses: 2, user_location: { type: "approximate", country: "BR", timezone: "America/Sao_Paulo" } }],
+      messages: [{ role: "user", content: pergunta }],
+    });
+    if (r.stop_reason === "refusal") return null;
+    const buscou = r.content.some((b) => b.type === "web_search_tool_result" && Array.isArray(b.content));
+    const texto = r.content.flatMap((b) => (b.type === "text" ? [b.text] : [])).join("").trim();
+    // Sem busca que deu certo, a resposta pode ter nomes inventados: não mostra.
+    if (!buscou || !texto) return null;
+    return { pergunta, buscaWeb: true, texto: limparMarkdown(texto) };
   } catch (e) {
     console.warn("Teste na IA não concluiu:", (e as Error).message);
     return null;
@@ -65,7 +85,7 @@ export async function perguntarIa(segmento: string, cidade: string): Promise<Res
 export function montarIa(r: RespostaIa, nome: string, concorrentes: string[]): SimIa {
   return {
     pergunta: r.pergunta,
-    ia: "Gemini",
+    ia: "Claude",
     buscaWeb: r.buscaWeb,
     citado: citaEmpresa(r.texto, nome),
     concorrentesCitados: concorrentes.filter((c) => citaEmpresa(r.texto, c)),
