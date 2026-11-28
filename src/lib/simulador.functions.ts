@@ -348,7 +348,10 @@ export const analisarPerfil = createServerFn({ method: "POST" })
         .maybeSingle();
       // Só reaproveita se a busca for a mesma: outro termo é outra comparação.
       const mesmoTermo = (r: SimReport) => (r.procura ?? "").toLowerCase() === termo.toLowerCase();
-      if (salvo && Date.now() - new Date(salvo.created_at).getTime() < FIXO_MS && mesmoTermo(salvo.relatorio as unknown as SimReport)) {
+      // Salvo sem o teste de IA (feito antes da chave do Claude, ou a IA falhou): refaz para tentar de novo.
+      const temIaSeDer = (r: SimReport) => Boolean(r.ia?.buscaWeb) || !process.env["ANTHROPIC_API_KEY"]?.trim();
+      const anterior = salvo?.relatorio as unknown as SimReport | undefined;
+      if (salvo && anterior && Date.now() - new Date(salvo.created_at).getTime() < FIXO_MS && mesmoTermo(anterior) && temIaSeDer(anterior)) {
         const relatorio = salvo.relatorio as unknown as SimReport;
         const resultado: SimResultado = { ok: true, relatorio };
         gravarCache(chaveCache, resultado);
