@@ -383,9 +383,15 @@ export function vereditoDo(args: {
   const estaNoTop3 = posicao !== null && posicao <= 3;
   const notaTexto = formatarNota(nota);
 
-  // 1. Nota boa, volume baixo: o problema é aparecer, não a qualidade.
+  // 1. Nota boa, volume baixo. O texto depende de onde a empresa aparece:
+  //    no Top 3 não é "invisível"; o volume baixo é o risco de perder a posição.
   if (nota !== null && nota >= 4.7 && !semComparavel && mediaTop3 > 0 && avaliacoes < mediaTop3) {
-    return `${nome} tem boa reputação, mas está invisível. A nota é ${notaTexto}★, só que ${avaliacoes === 1 ? "é" : "são"} ${qtdAvaliacoes(avaliacoes)} contra ${mediaTop3} dos 3 primeiros. Hoje é o volume, não a qualidade, que está empurrando clientes para o concorrente.`;
+    const volume = `${avaliacoes === 1 ? "é" : "são"} ${qtdAvaliacoes(avaliacoes)} contra ${mediaTop3} de média dos 3 primeiros`;
+    if (estaNoTop3) {
+      return `${nome} já aparece em ${rotuloPosicao(posicao)} na busca por "${posicaoBusca(args)}" e tem nota ${notaTexto}★. Só que ${volume}: juntar mais avaliações é o que segura essa posição.`;
+    }
+    const onde = posicao === null ? "está invisível" : `aparece só em ${rotuloPosicao(posicao)}, fora do Top 3`;
+    return `${nome} tem boa reputação, mas ${onde}. A nota é ${notaTexto}★, só que ${volume}. Hoje é o volume, não a qualidade, que está empurrando clientes para o concorrente.`;
   }
 
   // 2. Nota abaixo da meta de conversão local.

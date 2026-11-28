@@ -209,18 +209,37 @@ describe("Simulador — presença nas respostas de IA", () => {
 });
 
 describe("Simulador — veredito", () => {
-  it("chama de invisível quem tem nota boa e volume baixo", () => {
+  it("chama de invisível quem tem nota boa, volume baixo e está fora do Top 10", () => {
     expect(
       vereditoDo({
         nome: "Ótica Vista",
         nota: 4.8,
         avaliacoes: 12,
         mediaTop3: 90,
-        posicao: 7,
+        posicao: null,
         semComparavel: false,
       }),
     ).toBe(
-      "Ótica Vista tem boa reputação, mas está invisível. A nota é 4,8★, só que são 12 avaliações contra 90 dos 3 primeiros. Hoje é o volume, não a qualidade, que está empurrando clientes para o concorrente.",
+      "Ótica Vista tem boa reputação, mas está invisível. A nota é 4,8★, só que são 12 avaliações contra 90 de média dos 3 primeiros. Hoje é o volume, não a qualidade, que está empurrando clientes para o concorrente.",
+    );
+  });
+
+  it("não chama de invisível quem aparece, mesmo com volume baixo", () => {
+    const fora = vereditoDo({ nome: "Ótica Vista", nota: 4.8, avaliacoes: 12, mediaTop3: 90, posicao: 7, semComparavel: false });
+    expect(fora).not.toContain("invisível");
+    expect(fora).toContain("aparece só em 7º lugar, fora do Top 3");
+
+    const top3 = vereditoDo({
+      nome: "UNA Reforma",
+      nota: 4.8,
+      avaliacoes: 16,
+      mediaTop3: 41,
+      posicao: 2,
+      semComparavel: false,
+      buscaUsada: "reforma em Florianópolis",
+    });
+    expect(top3).toBe(
+      'UNA Reforma já aparece em 2º lugar na busca por "reforma em Florianópolis" e tem nota 4,8★. Só que são 16 avaliações contra 41 de média dos 3 primeiros: juntar mais avaliações é o que segura essa posição.',
     );
   });
 

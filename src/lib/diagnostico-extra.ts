@@ -50,8 +50,8 @@ export type RespostaIa = { pergunta: string; buscaWeb: boolean; texto: string };
 /** Modelo mais barato da Anthropic: o teste só precisa pesquisar e listar nomes. */
 const MODELO_IA = "claude-haiku-5-5";
 
-/** Suba ao mudar INSTRUCOES_IA: diagnósticos salvos com versão anterior são refeitos. */
-export const VERSAO_IA = 2;
+/** Suba ao mudar INSTRUCOES_IA ou as regras dos textos do relatório: os salvos com versão anterior são refeitos. */
+export const VERSAO_IA = 3;
 
 /**
  * Sem isto a resposta vinha cheia de avisos e descrições longas, e o trecho cortava a lista.

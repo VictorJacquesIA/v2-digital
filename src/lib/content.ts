@@ -210,6 +210,7 @@ export const CTA_FINAL = {
 export const RESULTADO = {
   eyebrow: "Diagnóstico rápido · Google Meu Negócio",
   posicaoFrase: "Quem está fora do Top 3 recebe a menor parte das ligações.",
+  posicaoFraseTop3: "Os 3 primeiros recebem a maior parte das ligações. O trabalho agora é manter a posição.",
   concorrentesTitulo: "Quem está na sua frente",
   categoriaAviso: {
     titulo: "Esses concorrentes não são do seu ramo?",
@@ -278,6 +279,7 @@ export function textosDaPagina(): string[] {
     CTA_FINAL.abaixo,
     RESULTADO.eyebrow,
     RESULTADO.posicaoFrase,
+    RESULTADO.posicaoFraseTop3,
     RESULTADO.concorrentesTitulo,
     RESULTADO.pesaTitulo,
     RESULTADO.criteriosTitulo,

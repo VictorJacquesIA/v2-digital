@@ -339,7 +339,9 @@ export function Relatorio({ r, token }: { r: SimReport; token?: string | undefin
           <Badge tone={TONS[r.buscaUsada ? r.posicaoStatus : "melhorar"]}>
             {ROTULOS[r.buscaUsada ? r.posicaoStatus : "melhorar"]}
           </Badge>
-          <p className="sim-metric-note">{RESULTADO.posicaoFrase}</p>
+          <p className="sim-metric-note">
+            {r.buscaUsada && r.posicaoStatus === "ok" ? RESULTADO.posicaoFraseTop3 : RESULTADO.posicaoFrase}
+          </p>
         </div>
 
         <div className="sim-metric">
