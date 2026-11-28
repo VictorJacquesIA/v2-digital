@@ -299,6 +299,10 @@ body { margin: 0; font-family: var(--font-sans); background: var(--surface-100);
 .v2-footer-nav { display: flex; gap: var(--space-8); justify-self: end; }
 .v2-footer-nav a { color: #f7f4eb; text-decoration: none; font-size: 14px; text-underline-offset: 6px; }
 .v2-footer-nav a:hover { text-decoration: underline; text-decoration-thickness: 1px; }
+.v2-footer-nav .v2-footer-social { display: inline-flex; align-items: center; gap: 8px; }
+.v2-footer-social img { width: 18px; height: 18px; flex: none; }
+.v2-footer-coracao { color: var(--brand-red); font-size: 14px; }
+.v2-footer-feito { white-space: nowrap; }
 .v2-footer-note { grid-column: 1 / -1; margin: 0; padding-top: var(--space-6); border-top: 1px solid #3a3232; font-size: 12px; color: #b3aaa2; }
 .v2-btn-ghost:disabled { border-color: transparent; }
 
@@ -785,6 +789,25 @@ details[open].crm-bloco > summary { margin-bottom: 12px; }
 .site-caminhos { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-6); margin-top: var(--space-8); }
 .site-caminho { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-4); padding: var(--space-8); background: var(--surface-100); border: 1px solid var(--border); border-radius: var(--radius-md); }
 .site-caminho .v2-btn { margin-top: auto; }
+/* Quem cuida do perfil: foto do Victor + texto curto */
+.site-sobre { display: grid; grid-template-columns: 240px 1fr; align-items: center; gap: var(--space-12); max-width: 880px; }
+.site-sobre-foto { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius-md); border: 1px solid var(--border); background: var(--surface-200); }
+.site-sobre-texto { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-4); }
+.site-sobre-nome { margin: 0; }
+.site-sobre-nome span { color: var(--ink-muted); font-weight: 400; font-size: 0.7em; }
+.site-sobre-nome span::before { content: "· "; }
+.site-sobre-texto p { margin: 0; font-size: 18px; line-height: 28px; color: var(--ink); max-width: 52ch; }
+@media (max-width: 640px) {
+  /* Celular: cartão em pé, foto grande no topo e botão na largura toda */
+  .site-sobre { grid-template-columns: 1fr; gap: 0; overflow: hidden; background: var(--surface-200); border: 1px solid var(--border); border-radius: var(--radius-md); }
+  .site-sobre-foto { aspect-ratio: 1 / 1; object-position: center 20%; border: 0; border-radius: 0; }
+  .site-sobre-texto { gap: 12px; padding: var(--space-6); }
+  .site-sobre-nome { font-size: 26px; line-height: 32px; }
+  .site-sobre-nome span { display: block; margin-top: 4px; font: 500 14px/20px var(--font-sans); }
+  .site-sobre-nome span::before { content: none; }
+  .site-sobre-texto p { font-size: 16px; line-height: 24px; }
+  .site-sobre-texto .v2-btn { align-self: stretch; justify-content: center; margin-top: 4px; }
+}
 .site-caminho-rotulo { margin: 0; font: 600 22px/28px var(--font-display); letter-spacing: -.015em; color: var(--ink); }
 .site-caminho-texto { margin: 0; font-size: 16px; line-height: 26px; color: var(--ink-muted); }
 .site-caminho-itens { display: flex; flex-direction: column; gap: var(--space-1); margin: 0; padding: var(--space-4); width: 100%; box-sizing: border-box; background: var(--surface-200); border-radius: var(--radius-sm); font: 600 15px/22px var(--font-sans); color: var(--ink); }

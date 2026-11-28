@@ -142,6 +142,16 @@ export const PROVA = {
   totalAtendidas: null as number | null,
 } as const;
 
+/** Quem está por trás da V2: dá rosto à agência antes das dúvidas. */
+export const SOBRE = {
+  eyebrow: "Quem cuida do seu perfil",
+  nome: "Victor",
+  cargo: "Fundador da V2 Digital",
+  texto:
+    "Criei a V2 porque vi muita empresa boa perdendo cliente só por não aparecer no Google. É isso que a gente resolve.",
+  botao: "Falar com o Victor",
+} as const;
+
 export const FAQ = [
   {
     pergunta: "Vocês garantem o Top 3?",
@@ -259,6 +269,8 @@ export function textosDaPagina(): string[] {
     COMPLEMENTOS.botao,
     ...COMPLEMENTOS.cards.flatMap((c) => [c.nome, c.texto]),
     PROVA.titulo,
+    SOBRE.eyebrow,
+    SOBRE.texto,
     FAQ_TITULO,
     ...FAQ.flatMap((f) => [f.pergunta, f.resposta]),
     CTA_FINAL.titulo,

@@ -5,7 +5,7 @@ import { Simulador } from "@/components/v2/simulador";
 import { LogoStrip } from "@/components/v2/logo-strip";
 import { Button, Card } from "@/components/v2/ui";
 import { ICONES_COMPLEMENTO, ICONE_OFERTA } from "@/lib/icons";
-import { whatsappLink } from "@/lib/contact";
+import { INSTAGRAM_URL, SITE_ORIGEM, whatsappLink } from "@/lib/contact";
 import {
   AUDITORIA,
   COMPLEMENTOS,
@@ -17,20 +17,30 @@ import {
   OFERTA,
   PROBLEMA,
   PROVA,
+  SOBRE,
 } from "@/lib/content";
+import fotoVictor from "@/assets/ds/victor.webp";
 import { alternarItem, itensEscolhidos, mensagemProposta } from "@/lib/proposta";
 
-const SITE_URL = "/";
+const SITE_URL = `${SITE_ORIGEM}/`;
 const SITE_TITLE = "Google Meu Negócio e Visibilidade em IA | V2 Digital";
 const SITE_DESC =
-  "Coloque sua empresa no Top 3 do Google Maps e nas respostas do ChatGPT e das outras IAs. Diagnóstico grátis para a sua empresa.";
+  "Google Meu Negócio e presença nas respostas do ChatGPT e das outras IAs. Faça o diagnóstico rápido grátis e veja como está o perfil da sua empresa.";
+const SITE_IMAGEM = `${SITE_ORIGEM}/og-v2.png`;
+const SITE_LOGO = `${SITE_ORIGEM}/logo-v2.png`;
 
-const localBusiness = {
+/** Ficha da V2 para o Google e as IAs: quem é, o que faz, como falar. */
+const empresa = {
   "@context": "https://schema.org",
-  "@type": "LocalBusiness",
+  "@type": "ProfessionalService",
+  "@id": `${SITE_ORIGEM}/#empresa`,
   name: "V2 Digital",
   description: SITE_DESC,
+  url: SITE_URL,
+  logo: SITE_LOGO,
+  image: SITE_IMAGEM,
   telephone: "+5554999507960",
+  sameAs: [INSTAGRAM_URL],
   address: {
     "@type": "PostalAddress",
     addressLocality: "Imbituba",
@@ -38,13 +48,41 @@ const localBusiness = {
     addressCountry: "BR",
   },
   areaServed: { "@type": "Country", name: "Brasil" },
-  url: SITE_URL,
+  contactPoint: {
+    "@type": "ContactPoint",
+    telephone: "+5554999507960",
+    contactType: "sales",
+    availableLanguage: "Portuguese",
+  },
   knowsAbout: [
     "Google Meu Negócio",
+    "Perfil da empresa no Google",
     "Visibilidade em IA",
     "Avaliações de clientes",
-    "Tráfego pago local",
+    "Tráfego pago",
+    "Sites e landing pages",
   ],
+  hasOfferCatalog: {
+    "@type": "OfferCatalog",
+    name: "Serviços da V2 Digital",
+    itemListElement: [
+      { nome: OFERTA.nome, texto: OFERTA.titulo },
+      ...COMPLEMENTOS.cards.map((c) => ({ nome: c.nome, texto: c.texto })),
+    ].map((s) => ({
+      "@type": "Offer",
+      itemOffered: { "@type": "Service", name: s.nome, description: s.texto },
+    })),
+  },
+};
+
+const site = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": `${SITE_ORIGEM}/#site`,
+  name: "V2 Digital",
+  url: SITE_URL,
+  inLanguage: "pt-BR",
+  publisher: { "@id": `${SITE_ORIGEM}/#empresa` },
 };
 
 const faqSchema = {
@@ -66,11 +104,21 @@ export const Route = createFileRoute("/")({
       { property: "og:description", content: SITE_DESC },
       { property: "og:type", content: "website" },
       { property: "og:url", content: SITE_URL },
+      { property: "og:site_name", content: "V2 Digital" },
+      { property: "og:locale", content: "pt_BR" },
+      { property: "og:image", content: SITE_IMAGEM },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      { property: "og:image:alt", content: "V2 Digital: sua empresa encontrada no Google e indicada pela IA" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: SITE_TITLE },
+      { name: "twitter:description", content: SITE_DESC },
+      { name: "twitter:image", content: SITE_IMAGEM },
     ],
     links: [{ rel: "canonical", href: SITE_URL }],
     scripts: [
-      { type: "application/ld+json", children: JSON.stringify(localBusiness) },
+      { type: "application/ld+json", children: JSON.stringify(empresa) },
+      { type: "application/ld+json", children: JSON.stringify(site) },
       { type: "application/ld+json", children: JSON.stringify(faqSchema) },
     ],
   }),
@@ -231,6 +279,32 @@ function Site() {
           <SectionTitle n="Prova" title={PROVA.titulo} />
         </div>
         <LogoStrip />
+      </section>
+
+      <section className="site-section" id="sobre">
+        <div className="site-wrap">
+          <article className="site-sobre">
+            <img
+              className="site-sobre-foto"
+              src={fotoVictor}
+              alt={`${SOBRE.nome}, ${SOBRE.cargo.toLowerCase()}`}
+              width={640}
+              height={800}
+              loading="lazy"
+              decoding="async"
+            />
+            <div className="site-sobre-texto">
+              <span className="v2-overline site-overline">{SOBRE.eyebrow}</span>
+              <h2 className="ds-h3 site-sobre-nome">
+                {SOBRE.nome} <span>{SOBRE.cargo}</span>
+              </h2>
+              <p>{SOBRE.texto}</p>
+              <Button variant="secondary" href={whatsappLink("Olá, Victor! Vim pelo site da V2 Digital.")}>
+                {SOBRE.botao}
+              </Button>
+            </div>
+          </article>
+        </div>
       </section>
 
       <section className="site-section site-section-alt" id="faq">

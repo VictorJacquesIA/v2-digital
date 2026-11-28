@@ -1,8 +1,10 @@
 import type { ReactNode } from "react";
 import symbolRed from "@/assets/ds/v2-symbol-red.svg";
 import logoWhite from "@/assets/ds/v2-digital-logo-white.svg";
+import iconeWhats from "@/assets/icons/whatsapp.svg";
+import iconeInsta from "@/assets/icons/instagram.svg";
 import { Button } from "./ui";
-import { whatsappLink } from "@/lib/contact";
+import { INSTAGRAM_URL, whatsappLink } from "@/lib/contact";
 
 const navLinks = [
   { href: "#auditoria", label: "Diagnóstico" },
@@ -31,9 +33,21 @@ export function Shell({ children, comBarra = false }: { children: ReactNode; com
         <img className="v2-footer-logo" src={logoWhite} alt="V2 Digital" />
         <nav className="v2-footer-nav">
           {navLinks.map((l) => <a key={l.href} href={l.href}>{l.label}</a>)}
-          <a href={whatsappLink("Olá! Vim pelo site da V2 Digital.")}>WhatsApp</a>
+          <a className="v2-footer-social" href={whatsappLink("Olá! Vim pelo site da V2 Digital.")}>
+            <img src={iconeWhats} alt="" width={18} height={18} />
+            WhatsApp
+          </a>
+          <a className="v2-footer-social" href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer me">
+            <img src={iconeInsta} alt="" width={18} height={18} />
+            Instagram
+          </a>
         </nav>
-        <p className="v2-footer-note">Marketing digital para empresas</p>
+        <p className="v2-footer-note">
+          Marketing digital para empresas ·{" "}
+          <span className="v2-footer-feito">
+            Feito com <span className="v2-footer-coracao" aria-label="amor">♥</span> em Imbituba-SC
+          </span>
+        </p>
       </footer>
       {/* Reserva o espaço da barra da proposta, para ela não cobrir o rodapé. */}
       {comBarra ? <div className="site-proposta-espaco" aria-hidden="true" /> : null}
