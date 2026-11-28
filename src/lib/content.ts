@@ -215,7 +215,7 @@ export const RESULTADO = {
   criteriosTitulo: "Como está cada critério do seu perfil",
   leadChamada: "Quer um plano para melhorar isso?",
   botao: "Pedir plano no WhatsApp",
-  confianca: "Plano em até 24h · Sem compromisso · Usamos só dados públicos do seu perfil.",
+  confianca: "Plano em até 48h · Sem compromisso · Usamos só dados públicos do seu perfil.",
 } as const;
 
 / Todos os H2 da página, na ordem em que aparecem. */

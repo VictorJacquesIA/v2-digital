@@ -67,7 +67,7 @@ export type SimBusca = {
   rotulo: string;
   /** O texto pesquisado no Google. */
   termo: string;
-  /** null = não apareceu entre os 10 primeiros do mesmo segmento. */
+  /** null = não apareceu entre os 20 resultados que o Google devolve. */
   posicao: number | null;
 };
 
@@ -190,8 +190,12 @@ export function qtdAvaliacoes(n: number): string {
   return `${n} ${n === 1 ? "avaliação" : "avaliações"}`;
 }
 
+/** Até onde o diagnóstico mede a posição (o Google devolve 20 por busca). */
+export const POSICAO_MAXIMA = 20;
+export const FORA_DO_TOP = "Fora do Top 10";
+
 function rotuloPosicao(posicao: number | null): string {
-  return posicao === null ? "Fora do Top 10" : `${posicao}º lugar`;
+  return posicao === null ? FORA_DO_TOP : `${posicao}º lugar`;
 }
 
 function mediaAvaliacoes(lista: PlaceLike[]): number {
@@ -397,7 +401,7 @@ export function vereditoDo(args: {
     const volume = semComparavel
       ? `${qtdAvaliacoes(avaliacoes)} e nenhuma base de comparação na cidade`
       : `${qtdAvaliacoes(avaliacoes)}, acima da média de ${mediaTop3} dos 3 primeiros`;
-    return `${nome} tem ${notaTexto}★ com ${volume}, mas aparece em ${rotuloPosicao(posicao)} na busca por "${posicaoBusca(args)}". O que falta é visibilidade, não reputação.`;
+    return `${nome} tem ${notaTexto}★ com ${volume}, mas ${posicao === null ? "está fora do Top 10" : `aparece em ${rotuloPosicao(posicao)}`} na busca por "${posicaoBusca(args)}". O que falta é visibilidade, não reputação.`;
   }
 
   // 5. Sem nota: não dá para falar de reputação.

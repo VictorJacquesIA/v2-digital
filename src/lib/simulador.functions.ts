@@ -1,5 +1,5 @@
 import { createServerFn } from "@tanstack/react-start";
-import { buildReport, ehRedeSocial, extrairUf, limparTermo, mesmoSegmento, palpiteDoTermo, segmentoDoNegocio, extrairCidade, type PlaceLike, type SimBusca, type SimReport } from "./simulador-score";
+import { POSICAO_MAXIMA, buildReport, ehRedeSocial, extrairUf, limparTermo, mesmoSegmento, palpiteDoTermo, segmentoDoNegocio, extrairCidade, type PlaceLike, type SimBusca, type SimReport } from "./simulador-score";
 import { CAMPOS_DETALHE, MASK_LISTA, google, listar } from "./google-places";
 import { checarSite, montarIa, perguntarIa } from "./diagnostico-extra";
 import { CAPTURA_FALHOU, capturarWhatsApp, limparNome, WHATSAPP_INVALIDO, whatsappValido, abreNovoCiclo } from "./lead";
@@ -364,7 +364,7 @@ export const analisarPerfil = createServerFn({ method: "POST" })
       const segmento = termo ? { rotulo: termo, tipo: "" } : segmentoDoNegocio(alvo);
       const consultaConcorrentes = segmento && cidade ? `${segmento.rotulo} em ${cidade}` : "";
 
-      /** Roda uma busca e devolve os 10 primeiros do mesmo segmento (o próprio cliente sempre conta). */
+      /** Roda uma busca e devolve até 20 do mesmo segmento (o próprio cliente sempre conta). */
       const buscar = async (textQuery: string, extra: Record<string, unknown> = {}): Promise<PlaceLike[]> => {
         const json = await google("/v1/places:searchText", "POST", MASK_LISTA, {
           textQuery,
@@ -376,7 +376,7 @@ export const analisarPerfil = createServerFn({ method: "POST" })
         });
         return listar(json)
           .filter((p) => p.id === alvo?.id || (segmento && mesmoSegmento(segmento, p)))
-          .slice(0, 10);
+          .slice(0, POSICAO_MAXIMA);
       };
       const posicaoEm = (lista: PlaceLike[]): number | null => {
         const i = lista.findIndex((p) => p.id === alvo?.id);
