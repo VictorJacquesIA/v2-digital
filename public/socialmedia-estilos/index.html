@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<base href="/socialmedia-estilos/">
+<meta name="description" content="Escolha o estilo e o pacote de social media da V2 Digital: veja o feed, os carrosséis e os stories de cada estilo.">
+<meta property="og:title" content="Estilos de social media | V2 Digital">
+<meta property="og:description" content="Escolha o estilo e o pacote de social media da V2 Digital.">
+<meta property="og:image" content="https://v2digital.com.br/og-v2.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<title>Estilos de social media | V2 Digital</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Unbounded:wght@400;600&family=Manrope:wght@400;500;700&display=swap">
+<style>
+/* Layout: perfil de rede social em coluna de celular (max 470px), destaques, abas de estilo, grade 3x2, visualizadores em tela cheia */
+:root{
+  --bg:#ffffff; --fg:#0f0f10; --muted:#6b6b70; --line:#e6e6e8; --soft:#f3f3f4;
+  --red:#E90810; --red-ink:#ffffff; --sheet:#ffffff;
+  --font:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#000;--fg:#f4f4f5;--muted:#a1a1a8;--line:#26262a;--soft:#141416;--sheet:#0c0c0d;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#000;--fg:#f4f4f5;--muted:#a1a1a8;--line:#26262a;--soft:#141416;--sheet:#0c0c0d;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{background:var(--bg);color:var(--fg);font-family:var(--font)}
+body{-webkit-tap-highlight-color:transparent}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
+.app{max-width:470px;margin:0 auto;padding-bottom:110px;min-height:100%}
+.pad{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+button:focus-visible,a:focus-visible{outline:2px solid var(--red);outline-offset:2px;border-radius:6px}
+svg.i{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* barra superior */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);display:flex;align-items:center;justify-content:space-between;height:52px;border-bottom:1px solid transparent}
+.top .user{display:flex;align-items:center;gap:6px;font-weight:700;font-size:20px;letter-spacing:-.02em}
+.top .user svg{width:14px;height:14px}
+.top .icons{display:flex;gap:20px}
+
+/* perfil */
+.prof{display:grid;grid-template-columns:86px 1fr;gap:22px;align-items:center;padding-top:8px}
+.av{width:86px;height:86px;border-radius:50%;padding:3px;background:conic-gradient(from 200deg,#E90810,#ff7a2f,#E90810)}
+.av div{width:100%;height:100%;border-radius:50%;border:3px solid var(--bg);background:#E90810;display:flex;align-items:center;justify-content:center}
+.av img{width:48%}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);text-align:center}
+.stats b{display:block;font-size:17px;font-weight:700;font-variant-numeric:tabular-nums}
+.stats span{font-size:13px;color:var(--fg)}
+.bio{margin-top:12px;font-size:14px;line-height:1.45}
+.bio b{font-weight:700}
+.bio .cat{color:var(--muted)}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.btn{display:flex;align-items:center;justify-content:center;gap:6px;height:36px;border-radius:9px;background:var(--soft);font-weight:600;font-size:14px;text-decoration:none;color:var(--fg)}
+.btn.red{background:var(--red);color:var(--red-ink)}
+
+/* destaques */
+.hl{display:flex;gap:16px;overflow-x:auto;padding-block:18px 12px;scrollbar-width:none}
+.hl::-webkit-scrollbar{display:none}
+.hl button{display:flex;flex-direction:column;align-items:center;gap:6px;flex:none;width:70px}
+.ring{width:68px;height:68px;border-radius:50%;padding:2.5px}
+.ring div{width:100%;height:100%;border-radius:50%;border:2.5px solid var(--bg);background-size:cover;background-position:center 20%}
+.hl span{font-size:12px;max-width:72px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* abas */
+.tabs{display:flex;border-top:1px solid var(--line);position:sticky;top:calc(env(safe-area-inset-top,0px) + 52px);z-index:15;background:var(--bg);overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:1 0 auto;padding:12px 14px;font-size:13px;font-weight:600;color:var(--muted);border-top:1.5px solid transparent;margin-top:-1px;white-space:nowrap}
+.tabs button[aria-selected="true"]{color:var(--fg);border-top-color:var(--fg)}
+
+/* cabeçalho do estilo */
+.sty{padding-block:16px 14px;display:grid;gap:6px}
+.sty .eyebrow{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
+.sty h2{margin:0;font-size:22px;letter-spacing:-.03em;font-weight:800;text-wrap:balance}
+.sty p{margin:0;font-size:14px;line-height:1.5;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chips span{font-size:12px;font-weight:600;padding:6px 10px;border-radius:30px;background:var(--soft)}
+.chips span.sw{display:inline-flex;align-items:center;gap:6px}
+.chips i{width:12px;height:12px;border-radius:50%;display:inline-block;box-shadow:inset 0 0 0 1px rgba(127,127,127,.35)}
+
+/* grade */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.grid button{position:relative;aspect-ratio:4/5;background:var(--soft) center/cover no-repeat;overflow:hidden}
+.grid .badge{position:absolute;top:7px;right:7px;width:18px;height:18px;color:#fff;filter:drop-shadow(0 1px 2px rgba(0,0,0,.5))}
+.grid .mine{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#fff;font-weight:700;font-size:13px;text-align:center;padding:10px;line-height:1.3}
+.grid .mine small{font-weight:500;opacity:.8;font-size:11px}
+
+/* como funciona */
+.how{padding-block:26px 8px;display:grid;gap:14px}
+.how h3{margin:0;font-size:17px;font-weight:800;letter-spacing:-.02em}
+.pack{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.pack div{background:var(--soft);border-radius:14px;padding:14px 10px;text-align:center}
+.pack b{display:block;font-size:26px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.pack span{font-size:12px;color:var(--muted)}
+.steps{display:grid;gap:10px;margin:0;padding:0;list-style:none;counter-reset:s}
+.steps li{display:grid;grid-template-columns:28px 1fr;gap:10px;font-size:14px;line-height:1.45;counter-increment:s}
+.steps li::before{content:counter(s);width:28px;height:28px;border-radius:50%;background:var(--fg);color:var(--bg);font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center}
+.foot{font-size:12px;color:var(--muted);padding-block:18px;line-height:1.5}
+
+/* pacotes */
+.plans{display:grid;gap:12px}
+.plan{position:relative;border:1px solid var(--line);border-radius:18px;padding:18px 16px 16px;display:grid;gap:10px;background:var(--bg)}
+.plan.hot{border:2px solid var(--red);box-shadow:0 10px 30px -12px rgba(233,8,16,.35)}
+.plan .tag{position:absolute;top:-11px;left:16px;background:var(--red);color:#fff;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:4px 9px;border-radius:99px}
+.plan h4{margin:0;font-size:15px;font-weight:800;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.plan .pr{font-size:26px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.plan .pr small{font-size:13px;font-weight:600;color:var(--muted)}
+.plan .one{margin:0;font-size:13px;color:var(--muted)}
+.plan .nums{display:flex;gap:6px;flex-wrap:wrap}
+.plan .nums span{background:var(--soft);border-radius:99px;padding:5px 10px;font-size:12.5px;font-weight:600}
+.plan ul{margin:0;padding-left:18px;font-size:13.5px;line-height:1.5}
+.plan .pp{font-size:12px;color:var(--muted)}
+.plan a{display:block;text-align:center;border-radius:10px;padding:11px;font-weight:700;font-size:14px;background:var(--soft);color:var(--fg);text-decoration:none}
+.plan.hot a{background:var(--red);color:#fff}
+#como-funciona,#pacotes{scroll-margin-top:104px}
+.nao{font-size:12.5px;color:var(--muted);line-height:1.5;margin:0}
+
+/* Seção V2: depois da escolha do estilo, volta o design system da V2 (tokens e classes copiados de src/styles.css do site) */
+.v2{--brand-red:#e90810;--brand-red-700:#c4060d;--brand-red-text:#e90810;--on-brand:#fff;--surface-100:#f7f4eb;--surface-200:#efeadc;--ink:#1a1414;--ink-muted:#5c5450;--border:#ddd5c6;--border-strong:#8a807a;
+  --font-display:"Unbounded","Manrope",system-ui,sans-serif;--font-sans:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+  background:var(--surface-100);color:var(--ink);font-family:var(--font-sans);-webkit-font-smoothing:antialiased;margin-top:32px;
+  padding:0 max(16px,env(safe-area-inset-right,0px)) 140px max(16px,env(safe-area-inset-left,0px));scroll-margin-top:52px}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .v2{--brand-red-text:#e90810;--surface-100:#141111;--surface-200:#1f1a1a;--ink:#f7f4eb;--ink-muted:#b3aaa2;--border:#3a3232;--border-strong:#7d726c}}
+:root[data-theme="dark"] .v2{--brand-red-text:#e90810;--surface-100:#141111;--surface-200:#1f1a1a;--ink:#f7f4eb;--ink-muted:#b3aaa2;--border:#3a3232;--border-strong:#7d726c}
+.v2 h2,.v2 h3,.v2 p,.v2 ul,.v2 ol{margin:0}
+.v2-head{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--border)}
+.v2-head img{height:28px;width:auto;display:block}
+.v2-spec{font:500 11px/16px var(--font-sans);letter-spacing:.04em;color:var(--ink-muted);text-transform:uppercase}
+.v2-overline{font-family:var(--font-display);font-size:11px;line-height:16px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--brand-red-text)}
+.v2-block{padding:48px 0;border-top:1px solid var(--ink)}
+.v2-block:first-of-type{border-top:0}
+.ds-h2{font:600 26px/32px var(--font-display);letter-spacing:-.02em;margin:16px 0 16px!important}
+.ds-h4{font:400 18px/24px var(--font-display);letter-spacing:-.01em}
+.ds-lead{font-size:16px;line-height:26px;color:var(--ink-muted)}
+.v2-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:700 14px/20px var(--font-sans);letter-spacing:.01em;border-radius:8px;border:1px solid transparent;cursor:pointer;text-decoration:none;white-space:nowrap;transition:background-color .12s,border-color .12s,color .12s;height:48px;padding:0 24px;width:100%}
+.v2-btn-primary{background:var(--brand-red);color:var(--on-brand)}
+.v2-btn-primary:hover{background:var(--brand-red-700)}
+.v2-btn-secondary{background:transparent;color:var(--ink);border-color:var(--ink)}
+.v2-btn-secondary:hover,.v2-btn-secondary[aria-pressed="true"]{background:var(--ink);color:var(--surface-100)}
+.v2-btn[aria-disabled="true"]{cursor:not-allowed;background:var(--surface-200);color:var(--ink-muted);border-color:var(--surface-200)}
+.v2-btn:focus-visible,.v2-link:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.v2-badge{display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:4px;border:1px solid var(--border-strong);font:600 11px/1 var(--font-sans);letter-spacing:.08em;text-transform:uppercase;color:var(--ink)}
+.v2-link{min-height:44px;padding:0;border:0;background:none;font:600 13px/16px var(--font-sans);color:var(--brand-red-text);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.v2-escolhido{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:56px;margin-top:24px;padding:8px 16px;border:1px solid var(--ink);border-radius:8px}
+.v2-escolhido strong{display:block;font:600 15px/20px var(--font-sans)}
+.v2-escolhido span{font:400 13px/18px var(--font-sans);color:var(--ink-muted)}
+.v2-cards{display:grid;gap:16px;margin-top:32px}
+.v2-card{display:flex;flex-direction:column;gap:16px;padding:20px;background:var(--surface-100);border:1px solid var(--border);border-radius:12px;transition:border-color .12s}
+.v2-card.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.v2-card-head{display:flex;justify-content:space-between;align-items:center}
+.v2-card-index{color:var(--ink-muted)}
+.v2-price{font:600 32px/38px var(--font-display);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.v2-price small{font:400 14px/20px var(--font-sans);letter-spacing:0;color:var(--ink-muted);margin-left:4px}
+.v2-card-body{font-size:14px;line-height:21px;color:var(--ink-muted)}
+.v2-entregas{display:grid;padding:0;list-style:none;border-top:1px solid var(--border)}
+.v2-entregas li{padding:12px 0;border-bottom:1px solid var(--border);font-size:15px;line-height:22px}
+.v2-entregas li b{font-weight:700}
+.v2-pp{font:500 12px/16px var(--font-sans);color:var(--ink-muted)}
+.v2-meta{margin-top:24px!important;padding:16px 20px;background:var(--surface-200);border:1px solid var(--border);border-radius:8px;font-size:14px;line-height:22px}
+.v2-meta p+p{margin-top:6px}
+.v2-pedido{margin-top:32px;padding:24px 20px;background:var(--surface-200);border:1px solid var(--ink);border-radius:12px}
+.v2-table{width:100%;border-collapse:collapse;font-size:14px;line-height:20px;margin:16px 0 24px}
+.v2-table th{text-align:left;font:600 11px/16px var(--font-sans);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-muted);padding:12px 12px 12px 0;border-bottom:1px solid var(--border);font-weight:600;white-space:nowrap}
+.v2-table td{padding:12px 0;border-bottom:1px solid var(--border);text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.v2-table tr:first-child th,.v2-table tr:first-child td{border-top:1px solid var(--ink)}
+.v2-table tr:last-child th,.v2-table tr:last-child td{border-bottom:0;border-top:1px solid var(--ink)}
+.v2-table td.vazio{color:var(--ink-muted);font-weight:500}
+.v2-nota{margin-top:12px!important;font-size:12px;line-height:16px;color:var(--ink-muted);text-align:center}
+.v2-passos{list-style:none;padding:0;margin-top:24px!important}
+.v2-passos li{padding:20px 0;border-top:1px solid var(--border)}
+.v2-passos .lbl{display:block;margin-bottom:8px;font:600 11px/16px var(--font-display);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-muted)}
+.v2-passos p{font-size:15px;line-height:24px;color:var(--ink-muted)}
+.v2-caption{font:500 12px/16px var(--font-sans);color:var(--ink-muted);padding-top:24px;border-top:1px solid var(--border)}
+
+/* barra de escolha */
+.choose{position:fixed;left:0;right:0;bottom:0;z-index:25;padding-bottom:calc(12px + env(safe-area-inset-bottom,0px));padding-top:12px;background:linear-gradient(180deg,transparent,var(--bg) 30%)}
+.choose .in{max-width:470px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.cta{display:flex;align-items:center;justify-content:space-between;gap:12px;height:56px;border-radius:8px;background:#e90810;color:#fff;text-decoration:none;padding:0 18px;font:700 14px/20px Manrope,system-ui,sans-serif}
+.cta:hover{background:#c4060d}
+.choose{transition:transform .2s,opacity .2s}
+.choose.off{transform:translateY(110%);opacity:0;pointer-events:none}
+.cta #ctaBtn{white-space:nowrap}
+.cta small b{font-weight:700}
+.cta small{display:block;font-weight:500;font-size:12px;opacity:.9}
+
+/* visualizador de post */
+.view{position:fixed;inset:0;z-index:40;background:var(--sheet);display:flex;flex-direction:column;overflow-y:auto}
+.view .in{max-width:470px;width:100%;margin:0 auto;padding-top:env(safe-area-inset-top,0px);padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+.vh{display:flex;align-items:center;gap:10px;height:56px}
+.vh .back{display:flex}
+.vh .name{font-weight:700;font-size:14px;line-height:1.2}
+.vh .name small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.mini{width:34px;height:34px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;color:#fff}
+.slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;aspect-ratio:4/5;max-width:100%;background:#000}
+.slides::-webkit-scrollbar{display:none}
+.slides img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:start;display:block}
+.slw{position:relative}
+.count{position:absolute;top:12px;right:12px;background:rgba(0,0,0,.6);color:#fff;font-size:12px;font-weight:600;padding:4px 9px;border-radius:20px}
+.arrow{position:absolute;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.85);color:#111;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+.arrow svg{width:18px;height:18px}
+.arrow.l{left:10px}.arrow.r{right:10px}
+.acts{display:flex;align-items:center;gap:16px;height:48px}
+.acts .sp{flex:1}
+.dots{display:flex;gap:4px;justify-content:center;position:absolute;left:0;right:0}
+.dots i{width:6px;height:6px;border-radius:50%;background:var(--line)}
+.dots i.on{background:#3897f0}
+.cap{font-size:14px;line-height:1.5}
+.cap b{font-weight:700}
+.cap .tag{color:var(--muted)}
+.note{margin-top:14px;background:var(--soft);border-radius:14px;padding:14px;font-size:13px;line-height:1.5}
+.note b{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--red);margin-bottom:6px}
+.note ul{margin:0;padding-left:18px}
+
+/* stories */
+.story{position:fixed;inset:0;z-index:50;background:#000;display:flex;align-items:center;justify-content:center}
+.sframe{position:relative;height:100%;max-height:100%;aspect-ratio:9/16;max-width:100%;background:#111}
+.sframe img{width:100%;height:100%;object-fit:cover;display:block}
+.sbar{position:absolute;left:10px;right:10px;top:calc(10px + env(safe-area-inset-top,0px));display:flex;gap:4px}
+.sbar i{flex:1;height:2.5px;border-radius:2px;background:rgba(255,255,255,.35);overflow:hidden}
+.sbar i b{display:block;height:100%;width:0;background:#fff}
+.sbar i.done b{width:100%}
+.shead{position:absolute;left:12px;right:12px;top:calc(22px + env(safe-area-inset-top,0px));display:flex;align-items:center;gap:10px;color:#fff;font-weight:700;font-size:14px;text-shadow:0 1px 4px rgba(0,0,0,.5)}
+.shead .sp{flex:1}
+.shead button{color:#fff;display:flex}
+.tapL,.tapR{position:absolute;top:80px;bottom:110px;width:40%}
+.tapL{left:0}.tapR{right:0}
+.sfoot{position:absolute;left:14px;right:14px;bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+.sfoot .cta{width:100%;border:0;cursor:pointer;text-align:left}
+@media (prefers-reduced-motion:no-preference){.sbar i.run b{animation:fill 5s linear forwards}@keyframes fill{to{width:100%}}}
+@media (prefers-reduced-motion:reduce){.sbar i.run b{width:100%}}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+
+<div class="app">
+  <header class="top pad">
+    <div class="user">v2digital.estilos <svg class="i" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></div>
+    <div class="icons" aria-hidden="true">
+      <svg class="i" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M12 8v8M8 12h8"/></svg>
+      <svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </div>
+  </header>
+
+  <section class="pad">
+    <div class="prof">
+      <div class="av"><div><img src="v2-symbol-white.svg" alt="V2 Digital"></div></div>
+      <div class="stats">
+        <div><b>6</b><span>estilos</span></div>
+        <div><b>3</b><span>pacotes</span></div>
+        <div><b>30</b><span>dias</span></div>
+      </div>
+    </div>
+    <div class="bio">
+      <b>V2 Digital · Social media</b><br>
+      <span class="cat">Pacote mensal de conteúdo</span><br>
+      Escolha a cara do seu Instagram. Toque num destaque para ver os stories, ou num estilo para ver o feed e o carrossel.
+    </div>
+    <div class="btns">
+      <a class="btn red" id="waTop" href="#" target="_blank" rel="noopener">Falar no WhatsApp</a>
+      <a class="btn" href="#como-funciona" id="howBtn">Ver pacotes</a>
+    </div>
+  </section>
+
+  <nav class="hl pad" id="hl" aria-label="Stories de cada estilo"></nav>
+
+  <div class="tabs pad" role="tablist" id="tabs" aria-label="Estilos"></div>
+
+  <section class="sty pad" id="sty" aria-live="polite"></section>
+  <section class="grid" id="grid" aria-label="Feed de exemplo"></section>
+
+  <section class="v2" id="como-funciona" aria-label="Pacotes V2 Digital">
+    <header class="v2-head"><img src="v2-digital-logo-red.svg" alt="V2 Digital"><span class="v2-spec">Social media mensal</span></header>
+
+    <div class="v2-block" id="pacotes">
+      <span class="v2-overline">Passo 2 de 2</span>
+      <h2 class="ds-h2">Escolha o pacote do mês</h2>
+      <p class="ds-lead">O estilo que você escolheu vale para qualquer pacote, com as cores, o logo e as fotos do seu negócio.</p>
+      <div class="v2-escolhido"><div><span>Estilo escolhido</span><strong id="v2sty">Impacto</strong></div><button type="button" class="v2-link" id="trocar">Trocar estilo</button></div>
+      <div class="v2-cards" role="group" aria-label="Pacotes">
+      <article class="v2-card" data-pid="start" data-name="Start" data-price="349">
+        <div class="v2-card-head"><span class="v2-overline v2-card-index">01</span></div>
+        <div><h3 class="ds-h4">Start</h3><div class="v2-price">R$ 349<small>/mês</small></div></div>
+        <p class="v2-card-body">Para começar com cara de marca.</p>
+        <ul class="v2-entregas"><li><b>2</b> carrosséis</li><li><b>5</b> posts</li><li><b>6</b> stories</li><li>Legendas prontas para postar</li></ul>
+        <p class="v2-pp">13 peças · cerca de R$ 27 por peça</p>
+        <button type="button" class="v2-btn v2-btn-secondary" aria-pressed="false">Escolher o Start</button>
+      </article>
+      <article class="v2-card" data-pid="30dias" data-name="30 dias" data-price="799">
+        <div class="v2-card-head"><span class="v2-overline v2-card-index">02</span><span class="v2-badge">Mais escolhido</span></div>
+        <div><h3 class="ds-h4">30 dias</h3><div class="v2-price">R$ 799<small>/mês</small></div></div>
+        <p class="v2-card-body">Seu Instagram com padrão o mês inteiro.</p>
+        <ul class="v2-entregas"><li><b>5</b> carrosséis</li><li><b>10</b> posts</li><li><b>15</b> stories</li><li>Legendas com hashtags</li><li>Calendário do mês para você aprovar antes</li><li>1 rodada de ajustes</li></ul>
+        <p class="v2-pp">30 peças · cerca de R$ 26 por peça</p>
+        <button type="button" class="v2-btn v2-btn-secondary" aria-pressed="false">Escolher o 30 dias</button>
+      </article>
+      <article class="v2-card" data-pid="completo" data-name="Completo" data-price="1.200">
+        <div class="v2-card-head"><span class="v2-overline v2-card-index">03</span></div>
+        <div><h3 class="ds-h4">Completo</h3><div class="v2-price">R$ 1.200<small>/mês</small></div></div>
+        <p class="v2-card-body">Você aprova e a V2 cuida do resto.</p>
+        <ul class="v2-entregas"><li><b>8</b> carrosséis</li><li><b>15</b> posts</li><li><b>25</b> stories</li><li>Legendas com hashtags</li><li>Agendamento das postagens</li><li>Capas dos destaques e ajuste da bio no 1º mês</li><li>Reunião mensal de planejamento (30 min)</li><li>Relatório do mês com o que funcionou</li><li>2 rodadas de ajustes</li></ul>
+        <p class="v2-pp">48 peças · R$ 25 por peça</p>
+        <button type="button" class="v2-btn v2-btn-secondary" aria-pressed="false">Escolher o Completo</button>
+      </article>
+      </div>
+      <div class="v2-meta"><p><b>Carrosséis de até 6 telas</b> em todos os pacotes.</p><p><b>Não inclui:</b> anúncios pagos, edição de Reels, sessão de fotos e atendimento de mensagens.</p></div>
+
+      <div class="v2-pedido" id="pedido">
+        <span class="v2-overline">Seu pedido</span>
+        <table class="v2-table"><tbody>
+          <tr><th scope="row">Estilo</th><td id="pEst">Impacto</td></tr>
+          <tr><th scope="row">Pacote</th><td id="pPac" class="vazio">Escolha acima</td></tr>
+          <tr><th scope="row">Valor mensal</th><td id="pVal" class="vazio">–</td></tr>
+        </tbody></table>
+        <a class="v2-btn v2-btn-primary" id="enviar" href="#" target="_blank" rel="noopener" aria-disabled="true">Enviar pedido no WhatsApp</a>
+        <p class="v2-nota" id="enviarNota">Escolha um pacote para enviar.</p>
+      </div>
+    </div>
+
+    <div class="v2-block">
+      <span class="v2-overline">Como funciona</span>
+      <ol class="v2-passos">
+        <li><span class="lbl">Passo 01</span><p>Você escolhe o estilo e o pacote nesta página e envia o pedido.</p></li>
+        <li><span class="lbl">Passo 02</span><p>A V2 adapta o estilo com as cores, o logo e as fotos do seu negócio.</p></li>
+        <li><span class="lbl">Passo 03</span><p>Você aprova o calendário e o mês todo sai no mesmo padrão.</p></li>
+      </ol>
+      <p class="v2-caption">As marcas dos exemplos são fictícias. Fotos de exemplo: Unsplash (licença gratuita) e V2 Digital.</p>
+    </div>
+  </section>
+</div>
+
+<div class="choose"><div class="in">
+  <a class="cta" id="cta" href="#pacotes"><span><small id="ctaSmall">Estilo: <b id="ctaName">Impacto</b></small><span id="ctaPac">Pacote: escolha abaixo</span></span><span id="ctaBtn">Escolher pacote ↓</span></a>
+</div></div>
+
+<div class="view" id="view" hidden role="dialog" aria-modal="true" aria-label="Post"></div>
+<div class="story" id="story" hidden role="dialog" aria-modal="true" aria-label="Story"></div>
+
+<script>
+const WA = '5554999507960';
+const S = [
+  { id:'impacto', n:'Impacto', t:'Força e atitude.', biz:'Forja Training', handle:'forja.training', c1:'#D4FF3A', c2:'#0b0b0b', ink:'#0b0b0b',
+    d:'Palavra gigante atrás da pessoa, título condensado e um destaque em letra manuscrita. Para quem precisa parar o dedo no feed.',
+    combo:'Academia, restaurante, loja, evento', pal:['#0b0b0b','#D4FF3A','#ffffff'],
+    cap:'Seu limite é só o começo. Primeira aula por nossa conta, link na bio.',
+    fix:['Fonte condensada e grossa','Palavra gigante atrás da pessoa','Destaque manuscrito na cor da marca'] },
+  { id:'editorial', n:'Editorial', t:'Com cara de revista.', biz:'Atelier Mira', handle:'ateliermira', c1:'#A0583A', c2:'#F3EEE6', ink:'#F3EEE6',
+    d:'Título serifado com itálico de destaque, foto grande com legenda e muito respiro. Passa calma e confiança.',
+    combo:'Arquitetura, clínica, advocacia, consultoria', pal:['#F3EEE6','#1E1B17','#A0583A'],
+    cap:'Casas que respiram luz. Conheça o projeto completo no site.',
+    fix:['Fonte serifada com itálico','Foto com legenda, como revista','Sombras em tom quente'] },
+  { id:'minimalista', n:'Minimalista', t:'Menos é mais caro.', biz:'Nuance Skin', handle:'nuance.skin', c1:'#C9AE9F', c2:'#151413', ink:'#151413',
+    d:'Foto limpa ou bloco de cor, título curto com fonte grossa e fina, e etiquetas pequenas nos cantos.',
+    combo:'Estética, skincare, joalheria, moda', pal:['#EFEBE5','#C9AE9F','#151413'],
+    cap:'Menos passos, mais pele. Rotina em 3 passos, sem exagero.',
+    fix:['Título em duas pesagens','Etiquetas nos quatro cantos','Blocos de cor alternando com fotos'] },
+  { id:'recorte', n:'Recorte', t:'O rosto do negócio.', biz:'Sorrir Odonto', handle:'sorrir.odonto', c1:'#3FD0C9', c2:'#0B2A4A', ink:'#08223A',
+    d:'O profissional recortado sobre a cor da marca, nome vazado no fundo e um cartão flutuando na frente.',
+    combo:'Dentista, médico, personal, corretor', pal:['#0B2A4A','#3FD0C9','#ffffff'],
+    cap:'Seu sorriso merece atenção. Agenda aberta esta semana, chama no WhatsApp.',
+    fix:['Recorte com sombra e brilho','Nome vazado no fundo','Cartão com informação útil'] },
+  { id:'print', n:'Print', t:'Parece conversa.', biz:'V2 Digital', handle:'v2digital_mkt', c1:'#E90810', c2:'#0B1424', ink:'#ffffff',
+    d:'O post imita um tweet do dono do negócio, sobre uma foto real e nítida. Parece opinião, não anúncio.',
+    combo:'Consultor, prestador de serviço, especialista', pal:['#ffffff','#E90810','#0B1424'],
+    cap:'Seu cliente procura no Google antes de chamar. Perfil completo faz ele escolher você.',
+    fix:['Cartão de tweet com nome e foto','Foto real de fundo','Foto do dono em polaroid'] },
+  { id:'moldura', n:'Moldura', t:'Tudo dentro da moldura.', biz:'Brasa Burger', handle:'brasaburger', c1:'#FFB81C', c2:'#0F0D0B', ink:'#0F0D0B',
+    d:'Moldura fina igual em todos os posts, foto grande no centro, título grosso e frase manuscrita. O feed fica organizado como um cardápio.',
+    combo:'Hamburgueria, restaurante, delivery, loja', pal:['#0F0D0B','#FFB81C','#E63B1F'],
+    cap:'O smash que faltava na sua semana. Peça pelo link na bio.',
+    fix:['Moldura e marcações fixas','Selo de preço ou chamada','Frase manuscrita na cor da marca'] },
+];
+const img = (s,k) => `img/${s}_${k}.jpg`;
+const $ = (q) => document.querySelector(q);
+const ICON = {
+  car:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 3h11a3 3 0 0 1 3 3v11h-2V6a1 1 0 0 0-1-1H7z"/><rect x="3" y="7" width="14" height="14" rx="3"/></svg>',
+  reel:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M3 8h18M9 3l3 5M15 3l3 5" /><path d="M10 12v5l4-2.5z" fill="currentColor"/></svg>',
+  heart:'<svg class="i" viewBox="0 0 24 24"><path d="M12 20s-7-4.6-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.4-7 10-7 10z"/></svg>',
+  com:'<svg class="i" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-3.2-6.4A8 8 0 0 1 20 12z"/><path d="M20 20l-3.2-2.4"/></svg>',
+  send:'<svg class="i" viewBox="0 0 24 24"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/></svg>',
+  save:'<svg class="i" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg>',
+  back:'<svg class="i" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>',
+  x:'<svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+  l:'<svg class="i" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>',
+  r:'<svg class="i" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>',
+};
+let cur = 0;
+const waLink = (s) => `https://wa.me/${WA}?text=${encodeURIComponent(s ? `Olá, V2! Vi os estilos e quero o pacote de social media no estilo ${s.n}.` : 'Olá, V2! Quero saber mais sobre o pacote de social media.')}`;
+const mini = (s) => `<span class="mini" style="background:${s.c2};color:${s.c1};box-shadow:inset 0 0 0 2px ${s.c1}">${s.biz[0]}</span>`;
+
+function renderHL(){
+  $('#hl').innerHTML = S.map((s,i)=>`<button data-i="${i}" aria-label="Ver story do estilo ${s.n}"><span class="ring" style="background:conic-gradient(from 210deg,${s.c1},${s.c2},${s.c1})"><div style="background-image:url(${img(s.id,'story')})"></div></span><span>${s.n}</span></button>`).join('');
+  $('#hl').querySelectorAll('button').forEach(b=>b.onclick=()=>openStory(+b.dataset.i));
+}
+function renderTabs(){
+  $('#tabs').innerHTML = S.map((s,i)=>`<button role="tab" id="tab-${s.id}" aria-selected="${i===cur}" data-i="${i}">${s.n}</button>`).join('');
+  $('#tabs').querySelectorAll('button').forEach(b=>b.onclick=()=>select(+b.dataset.i,true));
+}
+function renderStyle(){
+  const s = S[cur];
+  $('#sty').innerHTML = `<span class="eyebrow">Estilo ${String(cur+1).padStart(2,'0')} de 06 · exemplo ${s.biz}</span><h2>${s.n}: ${s.t}</h2><p>${s.d}</p>
+    <div class="chips"><span class="sw">${s.pal.map(c=>`<i style="background:${c}"></i>`).join('')} paleta de exemplo</span><span>Combina com: ${s.combo}</span></div>`;
+  const tiles = [
+    {k:'post', open:()=>openPost('post')},
+    {k:'c1', badge:ICON.car, open:()=>openPost('car')},
+    {k:'story', badge:ICON.reel, open:()=>openStory(cur)},
+    {k:'c3s', open:()=>openPost('c3s')},
+    {k:'c2s', open:()=>openPost('c2s')},
+    {mine:true},
+  ];
+  $('#grid').innerHTML = tiles.map((t,i)=> t.mine
+    ? `<button class="mine" data-i="${i}" style="background:${s.c2};color:${s.c1}">Seu logo aqui<small style="color:${s.c1}">com as suas cores</small></button>`
+    : `<button data-i="${i}" aria-label="Abrir ${t.k==='c1'?'carrossel':t.k==='story'?'story':'post'}" style="background-image:url(${img(s.id,t.k)});${t.k==='story'?'background-position:center 30%':''}">${t.badge?`<span class="badge">${t.badge}</span>`:''}</button>`).join('');
+  $('#grid').querySelectorAll('button').forEach(b=>{const t=tiles[+b.dataset.i]; b.onclick = t.mine ? ()=>{location.href='#como-funciona'} : t.open;});
+  $('#ctaName').textContent = s.n; $('#v2sty').textContent = s.n; $('#pEst').textContent = s.n; syncPedido();
+  $('#tabs').querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-selected', i===cur));
+}
+function select(i, scroll){
+  cur = i; renderStyle();
+  try{ history.replaceState(null,'','#'+S[i].id); }catch(e){}
+  if(scroll){ const t=$('#tabs').querySelectorAll('button')[i]; t && t.scrollIntoView({inline:'center',block:'nearest'}); }
+}
+
+function openPost(kind){
+  const s = S[cur];
+  const imgs = kind==='car' ? ['c1','c2','c3'] : [kind];
+  const v = $('#view');
+  v.innerHTML = `<div class="in">
+    <div class="vh pad"><button class="back" id="vBack" aria-label="Voltar">${ICON.back}</button>${mini(s)}<div class="name">${s.handle}<small>Exemplo · estilo ${s.n}</small></div></div>
+    <div class="slw"><div class="slides" id="slides">${imgs.map(k=>`<img src="${img(s.id,k)}" alt="Exemplo do estilo ${s.n}">`).join('')}</div>
+      ${imgs.length>1?`<span class="count" id="cnt">1/${imgs.length}</span><button class="arrow l" id="pv" aria-label="Anterior" hidden>${ICON.l}</button><button class="arrow r" id="nx" aria-label="Próxima">${ICON.r}</button>`:''}</div>
+    <div class="pad" style="position:relative"><div class="acts">${ICON.heart}${ICON.com}${ICON.send}<span class="sp"></span>${ICON.save}</div>
+      ${imgs.length>1?`<div class="dots" id="dots" style="top:21px">${imgs.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div>`:''}
+      <p class="cap"><b>${s.handle}</b> ${s.cap} <span class="tag">#exemplo #estilo${s.n.toLowerCase()}</span></p>
+      <div class="note"><b>O que fica fixo neste estilo</b><ul>${s.fix.map(f=>`<li>${f}</li>`).join('')}</ul></div>
+    </div></div>`;
+  v.hidden = false; document.body.style.overflow='hidden'; v.scrollTop = 0;
+  $('#vBack').onclick = closeView;
+  const sl = $('#slides');
+  if(imgs.length>1){
+    const upd=()=>{const i=Math.round(sl.scrollLeft/sl.clientWidth); $('#cnt').textContent=`${i+1}/${imgs.length}`; $('#dots').querySelectorAll('i').forEach((d,j)=>d.className=j===i?'on':''); $('#pv').hidden=i===0; $('#nx').hidden=i===imgs.length-1;};
+    sl.addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true});
+    $('#pv').onclick=()=>sl.scrollBy({left:-sl.clientWidth,behavior:'smooth'});
+    $('#nx').onclick=()=>sl.scrollBy({left:sl.clientWidth,behavior:'smooth'});
+  }
+  $('#vBack').focus();
+}
+function closeView(){ $('#view').hidden = true; document.body.style.overflow=''; }
+
+let sTimer=null, sIdx=0;
+function openStory(i){
+  sIdx = i; select(i,false); drawStory();
+  $('#story').hidden=false; document.body.style.overflow='hidden';
+}
+function drawStory(){
+  clearTimeout(sTimer);
+  const s=S[sIdx];
+  $('#story').innerHTML = `<div class="sframe"><img src="${img(s.id,'story')}" alt="Story de exemplo do estilo ${s.n}">
+    <div class="sbar">${S.map((_,j)=>`<i class="${j<sIdx?'done':j===sIdx?'run':''}"><b></b></i>`).join('')}</div>
+    <div class="shead">${mini(s)}<span>${s.handle}</span><span style="font-weight:400;opacity:.8">${s.n}</span><span class="sp"></span><button id="sx" aria-label="Fechar">${ICON.x}</button></div>
+    <button class="tapL" id="sl" aria-label="Story anterior"></button><button class="tapR" id="sr" aria-label="Próximo story"></button>
+    <div class="sfoot"><button type="button" class="cta" id="sPick"><span><small>Gostou deste?</small>Estilo ${s.n}</span><span>Escolher este →</span></button></div></div>`;
+  $('#sPick').onclick=()=>{ closeStory(); select(sIdx,false); goPacotes(); };
+  $('#sx').onclick=closeStory;
+  $('#sl').onclick=()=>{ if(sIdx>0){sIdx--; select(sIdx,true); drawStory();} };
+  $('#sr').onclick=nextStory;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!reduce) sTimer=setTimeout(nextStory,5000);
+}
+function nextStory(){ if(sIdx<S.length-1){sIdx++; select(sIdx,true); drawStory();} else closeStory(); }
+function closeStory(){ clearTimeout(sTimer); $('#story').hidden=true; document.body.style.overflow=''; }
+
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){ if(!$('#story').hidden) closeStory(); else if(!$('#view').hidden) closeView(); }
+  if(!$('#story').hidden){ if(e.key==='ArrowRight') nextStory(); if(e.key==='ArrowLeft') $('#sl').click(); }
+});
+$('#waTop').href = waLink(null);
+let plano=null;
+function goPacotes(){ $('#pacotes').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}); }
+function pedidoLink(){ const s=S[cur]; return `https://wa.me/${WA}?text=${encodeURIComponent(`Olá, V2! Quero contratar o social media:\n• Estilo: ${s.n}\n• Pacote: ${plano.name} (R$ ${plano.price}/mês)`)}`; }
+function syncPedido(){
+  const e=$('#enviar'), c=$('#cta'); if(!e) return;
+  if(plano){
+    $('#pPac').textContent=plano.name; $('#pPac').classList.remove('vazio');
+    $('#pVal').textContent=`R$ ${plano.price}`; $('#pVal').classList.remove('vazio');
+    e.href=pedidoLink(); e.removeAttribute('aria-disabled'); $('#enviarNota').textContent='Abre o WhatsApp da V2 com o pedido já escrito.';
+    $('#ctaPac').textContent=`Pacote: ${plano.name} · R$ ${plano.price}`; $('#ctaBtn').textContent='Enviar pedido →';
+    c.href=e.href; c.target='_blank'; c.rel='noopener';
+  } else {
+    e.href='#pacotes'; e.setAttribute('aria-disabled','true');
+    $('#ctaPac').textContent='Pacote: escolha abaixo'; $('#ctaBtn').textContent='Escolher pacote ↓';
+    c.href='#pacotes'; c.removeAttribute('target');
+  }
+}
+document.querySelectorAll('.v2-card').forEach(card=>{
+  const b=card.querySelector('button');
+  b.onclick=()=>{
+    const on = !(plano && plano.pid===card.dataset.pid);
+    plano = on ? {pid:card.dataset.pid,name:card.dataset.name,price:card.dataset.price} : null;
+    document.querySelectorAll('.v2-card').forEach(k=>{const kb=k.querySelector('button'),sel=plano&&plano.pid===k.dataset.pid;k.classList.toggle('on',!!sel);kb.setAttribute('aria-pressed',sel?'true':'false');kb.textContent=sel?'✓ Pacote escolhido':`Escolher o ${k.dataset.name}`;});
+    syncPedido();
+    if(on) $('#pedido').scrollIntoView({behavior:'smooth',block:'center'});
+  };
+});
+$('#enviar').addEventListener('click',e=>{ if(!plano){ e.preventDefault(); goPacotes(); } });
+$('#cta').addEventListener('click',e=>{ if(!plano){ e.preventDefault(); goPacotes(); } });
+if('IntersectionObserver' in window){ new IntersectionObserver(es=>{ document.querySelector('.choose').classList.toggle('off', es[0].isIntersecting); },{threshold:.15}).observe($('#pedido')); }
+$('#trocar').onclick=()=>{ $('#tabs').scrollIntoView({behavior:'smooth',block:'center'}); };
+$('#howBtn').onclick = (e)=>{ e.preventDefault(); $('#como-funciona').scrollIntoView({behavior:'smooth'}); };
+
+const start = S.findIndex(s=>'#'+s.id===location.hash);
+cur = start>=0 ? start : 0;
+renderHL(); renderTabs(); renderStyle();
+window.addEventListener('hashchange',()=>{const i=S.findIndex(s=>'#'+s.id===location.hash); if(i>=0&&i!==cur) select(i,true);});
+</script>
+</body>
+</html>
