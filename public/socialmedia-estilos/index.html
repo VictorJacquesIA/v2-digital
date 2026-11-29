@@ -63,8 +63,6 @@ svg.i{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.9;stro
 /* abas */
 .tabs{display:flex;border-top:1px solid var(--line);position:sticky;top:calc(env(safe-area-inset-top,0px) + 52px);z-index:15;background:var(--bg);overflow-x:auto;scrollbar-width:none}
 .tabs::-webkit-scrollbar{display:none}
-.tabs button{flex:1 0 auto;padding:12px 14px;font-size:13px;font-weight:600;color:var(--muted);border-top:1.5px solid transparent;margin-top:-1px;white-space:nowrap}
-.tabs button[aria-selected="true"]{color:var(--fg);border-top-color:var(--fg)}
 
 /* cabeçalho do estilo */
 .sty{padding-block:16px 14px;display:grid;gap:6px}
@@ -110,7 +108,7 @@ svg.i{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.9;stro
 .plan .pp{font-size:12px;color:var(--muted)}
 .plan a{display:block;text-align:center;border-radius:10px;padding:11px;font-weight:700;font-size:14px;background:var(--soft);color:var(--fg);text-decoration:none}
 .plan.hot a{background:var(--red);color:#fff}
-#como-funciona,#pacotes{scroll-margin-top:104px}
+#como-funciona,#pacotes{scroll-margin-top:200px}
 .nao{font-size:12.5px;color:var(--muted);line-height:1.5;margin:0}
 
 /* Seção V2: depois da escolha do estilo, volta o design system da V2 (tokens e classes copiados de src/styles.css do site) */
@@ -171,6 +169,18 @@ svg.i{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.9;stro
 .v2-passos p{font-size:15px;line-height:24px;color:var(--ink-muted)}
 .v2-caption{font:500 12px/16px var(--font-sans);color:var(--ink-muted);padding-top:24px;border-top:1px solid var(--border)}
 
+/* seletor de estilos com miniaturas */
+.tabs{gap:8px;padding-block:10px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.tabs button{flex:0 0 76px;padding:0;margin:0;border:0;display:grid;gap:5px;justify-items:center;color:var(--muted);font-size:12px;font-weight:600}
+.tabs .th{position:relative;width:76px;aspect-ratio:4/5;border-radius:10px;background:var(--soft) center/cover no-repeat;outline:2px solid transparent;outline-offset:2px;transition:outline-color .15s,transform .15s}
+.tabs button[aria-selected="true"]{color:var(--fg)}
+.tabs button[aria-selected="true"] .th{outline-color:#E90810;transform:translateY(-1px)}
+.tabs .ck{display:none;position:absolute;top:5px;right:5px;width:20px;height:20px;border-radius:50%;background:#E90810;color:#fff;font-style:normal;font-size:12px;font-weight:800;align-items:center;justify-content:center}
+.tabs button.chosen .ck{display:flex}
+.nav3{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;font-size:13px;color:var(--muted)}
+.nav3 b{color:var(--fg)}
+.arw{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);font-size:22px;line-height:1;color:var(--fg);display:grid;place-items:center;padding-bottom:3px}
+
 /* introdução e passos */
 .intro{padding-block:20px 8px;display:grid;gap:10px}
 .who{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--muted)}
@@ -187,7 +197,6 @@ svg.i{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.9;stro
 .steps2 li.ok b{background:#E90810;color:#fff}
 .passo{margin:14px 0 8px;font-size:13px;color:var(--muted)}
 .passo b{color:var(--fg)}
-.tabs button .ck{color:#E90810;margin-left:4px}
 .pick{display:grid;gap:10px;padding-block:16px 8px}
 .pick .hint{margin:0;font-size:13px;color:var(--muted);text-align:center}
 .pickbtn{height:52px;border-radius:8px;background:var(--fg);color:var(--bg);font-weight:700;font-size:15px}
@@ -273,7 +282,7 @@ svg.i{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.9;stro
       <li id="st2" role="button" tabindex="0" onclick="document.getElementById('pacotes').scrollIntoView({behavior:'smooth'})"><b>2</b><span>Pacote<small id="st2v">depois do estilo</small></span></li>
     </ol>
   </section>
-  <p class="passo pad"><b>Passo 1 de 2</b> · Toque no nome para trocar de estilo</p>
+  <p class="passo pad"><b>Passo 1 de 2</b> · Toque num estilo para ver o feed dele</p>
   <div class="tabs pad" role="tablist" id="tabs" aria-label="Estilos"></div>
 
   <section class="sty pad" id="sty" aria-live="polite"></section>
@@ -411,13 +420,15 @@ function renderHL(){
   $('#hl').querySelectorAll('button').forEach(b=>b.onclick=()=>openStory(+b.dataset.i));
 }
 function renderTabs(){
-  $('#tabs').innerHTML = S.map((s,i)=>`<button role="tab" id="tab-${s.id}" aria-selected="${i===cur}" data-i="${i}">${s.n}</button>`).join('');
+  $('#tabs').innerHTML = S.map((s,i)=>`<button role="tab" id="tab-${s.id}" aria-selected="${i===cur}" data-i="${i}"><span class="th" style="background-image:url(${img(s.id,'post')})"><i class="ck" aria-hidden="true">✓</i></span><span class="nm">${s.n}</span></button>`).join('');
   $('#tabs').querySelectorAll('button').forEach(b=>b.onclick=()=>select(+b.dataset.i,true));
 }
 function renderStyle(){
   const s = S[cur];
-  $('#sty').innerHTML = `<span class="eyebrow">Estilo ${String(cur+1).padStart(2,'0')} de 06 · exemplo ${s.biz}</span><h2>${s.n}: ${s.t}</h2><p>${s.d}</p>
+  $('#sty').innerHTML = `<div class="nav3"><button type="button" class="arw" id="prevS" aria-label="Estilo anterior">‹</button><span>Estilo <b>${cur+1}</b> de 6</span><button type="button" class="arw" id="nextS" aria-label="Próximo estilo">›</button></div><span class="eyebrow">Estilo ${String(cur+1).padStart(2,'0')} de 06 · exemplo ${s.biz}</span><h2>${s.n}: ${s.t}</h2><p>${s.d}</p>
     <div class="chips"><span class="sw">${s.pal.map(c=>`<i style="background:${c}"></i>`).join('')} paleta de exemplo</span><span>Combina com: ${s.combo}</span></div>`;
+  $('#prevS').onclick=()=>select((cur+S.length-1)%S.length,true);
+  $('#nextS').onclick=()=>select((cur+1)%S.length,true);
   const tiles = [
     {k:'post', open:()=>openPost('post')},
     {k:'c1', badge:ICON.car, open:()=>openPost('car')},
@@ -431,7 +442,7 @@ function renderStyle(){
     : `<button data-i="${i}" aria-label="Abrir ${t.k==='c1'?'carrossel':t.k==='story'?'story':'post'}" style="background-image:url(${img(s.id,t.k)});${t.k==='story'?'background-position:center 30%':''}">${t.badge?`<span class="badge">${t.badge}</span>`:''}</button>`).join('');
   $('#grid').querySelectorAll('button').forEach(b=>{const t=tiles[+b.dataset.i]; b.onclick = t.mine ? ()=>choose(cur) : t.open;});
   syncPedido();
-  $('#tabs').querySelectorAll('button').forEach((b,i)=>{b.setAttribute('aria-selected', i===cur); b.innerHTML=S[i].n+(i===estilo?'<span class="ck" aria-label="escolhido">✓</span>':'');});
+  $('#tabs').querySelectorAll('button').forEach((b,i)=>{b.setAttribute('aria-selected', i===cur); b.classList.toggle('chosen', i===estilo);});
   const pb=$('#pickBtn'); pb.textContent = cur===estilo ? `✓ Estilo ${s.n} escolhido` : `Escolher o estilo ${s.n}`; pb.classList.toggle('done', cur===estilo);
   $('#nextBtn').textContent = cur<S.length-1 ? `Ver o próximo estilo: ${S[cur+1].n} →` : `Voltar ao primeiro: ${S[0].n} →`;
 }
