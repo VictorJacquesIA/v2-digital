@@ -171,6 +171,29 @@ svg.i{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.9;stro
 .v2-passos p{font-size:15px;line-height:24px;color:var(--ink-muted)}
 .v2-caption{font:500 12px/16px var(--font-sans);color:var(--ink-muted);padding-top:24px;border-top:1px solid var(--border)}
 
+/* introdução e passos */
+.intro{padding-block:20px 8px;display:grid;gap:10px}
+.who{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--muted)}
+.av-s{width:28px;height:28px;border-radius:50%;background:#E90810;display:grid;place-items:center}
+.av-s img{width:16px;height:auto}
+.intro h1{margin:0;font-size:26px;line-height:1.15;letter-spacing:-.03em;font-weight:800;text-wrap:balance}
+.intro p{margin:0;font-size:15px;line-height:1.5;color:var(--muted)}
+.steps2{list-style:none;margin:6px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.steps2 li{cursor:pointer;display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-weight:700;font-size:14px}
+.steps2 li b{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:13px;background:var(--soft);color:var(--muted)}
+.steps2 li small{display:block;font-weight:500;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:110px}
+.steps2 li.now{border-color:var(--fg)}
+.steps2 li.now b{background:var(--fg);color:var(--bg)}
+.steps2 li.ok b{background:#E90810;color:#fff}
+.passo{margin:14px 0 8px;font-size:13px;color:var(--muted)}
+.passo b{color:var(--fg)}
+.tabs button .ck{color:#E90810;margin-left:4px}
+.pick{display:grid;gap:10px;padding-block:16px 8px}
+.pick .hint{margin:0;font-size:13px;color:var(--muted);text-align:center}
+.pickbtn{height:52px;border-radius:8px;background:var(--fg);color:var(--bg);font-weight:700;font-size:15px}
+.pickbtn.done{background:transparent;color:var(--fg);border:1px solid var(--fg)}
+.nextbtn{height:44px;font-weight:600;font-size:14px;color:var(--fg);text-decoration:underline;text-underline-offset:4px}
+
 /* barra de escolha */
 .choose{position:fixed;left:0;right:0;bottom:0;z-index:25;padding-bottom:calc(12px + env(safe-area-inset-bottom,0px));padding-top:12px;background:linear-gradient(180deg,transparent,var(--bg) 30%)}
 .choose .in{max-width:470px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
@@ -241,32 +264,25 @@ svg.i{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.9;stro
     </div>
   </header>
 
-  <section class="pad">
-    <div class="prof">
-      <div class="av"><div><img src="v2-symbol-white.svg" alt="V2 Digital"></div></div>
-      <div class="stats">
-        <div><b>6</b><span>estilos</span></div>
-        <div><b>3</b><span>pacotes</span></div>
-        <div><b>30</b><span>dias</span></div>
-      </div>
-    </div>
-    <div class="bio">
-      <b>V2 Digital · Social media</b><br>
-      <span class="cat">Pacote mensal de conteúdo</span><br>
-      Escolha a cara do seu Instagram. Toque num destaque para ver os stories, ou num estilo para ver o feed e o carrossel.
-    </div>
-    <div class="btns">
-      <a class="btn red" id="waTop" href="#" target="_blank" rel="noopener">Falar no WhatsApp</a>
-      <a class="btn" href="#como-funciona" id="howBtn">Ver pacotes</a>
-    </div>
+  <section class="intro pad">
+    <div class="who"><span class="av-s"><img src="v2-symbol-white.svg" alt=""></span><span>V2 Digital · Social media</span></div>
+    <h1>Escolha o visual do seu Instagram</h1>
+    <p>São só 2 passos. Veja os 6 estilos, escolha o seu e depois o pacote do mês.</p>
+    <ol class="steps2" aria-label="Seu progresso">
+      <li id="st1" class="now" role="button" tabindex="0" onclick="document.querySelector('.passo').scrollIntoView({behavior:'smooth'})"><b>1</b><span>Estilo<small id="st1v">escolha abaixo</small></span></li>
+      <li id="st2" role="button" tabindex="0" onclick="document.getElementById('pacotes').scrollIntoView({behavior:'smooth'})"><b>2</b><span>Pacote<small id="st2v">depois do estilo</small></span></li>
+    </ol>
   </section>
-
-  <nav class="hl pad" id="hl" aria-label="Stories de cada estilo"></nav>
-
+  <p class="passo pad"><b>Passo 1 de 2</b> · Toque no nome para trocar de estilo</p>
   <div class="tabs pad" role="tablist" id="tabs" aria-label="Estilos"></div>
 
   <section class="sty pad" id="sty" aria-live="polite"></section>
   <section class="grid" id="grid" aria-label="Feed de exemplo"></section>
+  <div class="pick pad">
+    <p class="hint">Toque nas fotos para ver o carrossel e o story deste estilo.</p>
+    <button type="button" class="pickbtn" id="pickBtn">Escolher o estilo Impacto</button>
+    <button type="button" class="nextbtn" id="nextBtn">Ver o próximo estilo →</button>
+  </div>
 
   <section class="v2" id="como-funciona" aria-label="Pacotes V2 Digital">
     <header class="v2-head"><img src="v2-digital-logo-red.svg" alt="V2 Digital"><span class="v2-spec">Social media mensal</span></header>
@@ -332,7 +348,7 @@ svg.i{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.9;stro
 </div>
 
 <div class="choose"><div class="in">
-  <a class="cta" id="cta" href="#pacotes"><span><small id="ctaSmall">Estilo: <b id="ctaName">Impacto</b></small><span id="ctaPac">Pacote: escolha abaixo</span></span><span id="ctaBtn">Escolher pacote ↓</span></a>
+  <a class="cta" id="cta" href="#pacotes"><span><small id="ctaSmall">Passo 1 de 2</small><span id="ctaPac">Vendo: Impacto</span></span><span id="ctaBtn">Escolher este estilo</span></a>
 </div></div>
 
 <div class="view" id="view" hidden role="dialog" aria-modal="true" aria-label="Post"></div>
@@ -413,9 +429,11 @@ function renderStyle(){
   $('#grid').innerHTML = tiles.map((t,i)=> t.mine
     ? `<button class="mine" data-i="${i}" style="background:${s.c2};color:${s.c1}">Seu logo aqui<small style="color:${s.c1}">com as suas cores</small></button>`
     : `<button data-i="${i}" aria-label="Abrir ${t.k==='c1'?'carrossel':t.k==='story'?'story':'post'}" style="background-image:url(${img(s.id,t.k)});${t.k==='story'?'background-position:center 30%':''}">${t.badge?`<span class="badge">${t.badge}</span>`:''}</button>`).join('');
-  $('#grid').querySelectorAll('button').forEach(b=>{const t=tiles[+b.dataset.i]; b.onclick = t.mine ? ()=>{location.href='#como-funciona'} : t.open;});
-  $('#ctaName').textContent = s.n; $('#v2sty').textContent = s.n; $('#pEst').textContent = s.n; syncPedido();
-  $('#tabs').querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-selected', i===cur));
+  $('#grid').querySelectorAll('button').forEach(b=>{const t=tiles[+b.dataset.i]; b.onclick = t.mine ? ()=>choose(cur) : t.open;});
+  syncPedido();
+  $('#tabs').querySelectorAll('button').forEach((b,i)=>{b.setAttribute('aria-selected', i===cur); b.innerHTML=S[i].n+(i===estilo?'<span class="ck" aria-label="escolhido">✓</span>':'');});
+  const pb=$('#pickBtn'); pb.textContent = cur===estilo ? `✓ Estilo ${s.n} escolhido` : `Escolher o estilo ${s.n}`; pb.classList.toggle('done', cur===estilo);
+  $('#nextBtn').textContent = cur<S.length-1 ? `Ver o próximo estilo: ${S[cur+1].n} →` : `Voltar ao primeiro: ${S[0].n} →`;
 }
 function select(i, scroll){
   cur = i; renderStyle();
@@ -462,7 +480,7 @@ function drawStory(){
     <div class="shead">${mini(s)}<span>${s.handle}</span><span style="font-weight:400;opacity:.8">${s.n}</span><span class="sp"></span><button id="sx" aria-label="Fechar">${ICON.x}</button></div>
     <button class="tapL" id="sl" aria-label="Story anterior"></button><button class="tapR" id="sr" aria-label="Próximo story"></button>
     <div class="sfoot"><button type="button" class="cta" id="sPick"><span><small>Gostou deste?</small>Estilo ${s.n}</span><span>Escolher este →</span></button></div></div>`;
-  $('#sPick').onclick=()=>{ closeStory(); select(sIdx,false); goPacotes(); };
+  $('#sPick').onclick=()=>{ closeStory(); select(sIdx,false); choose(sIdx); };
   $('#sx').onclick=closeStory;
   $('#sl').onclick=()=>{ if(sIdx>0){sIdx--; select(sIdx,true); drawStory();} };
   $('#sr').onclick=nextStory;
@@ -476,22 +494,38 @@ document.addEventListener('keydown',e=>{
   if(e.key==='Escape'){ if(!$('#story').hidden) closeStory(); else if(!$('#view').hidden) closeView(); }
   if(!$('#story').hidden){ if(e.key==='ArrowRight') nextStory(); if(e.key==='ArrowLeft') $('#sl').click(); }
 });
-$('#waTop').href = waLink(null);
-let plano=null;
+let plano=null, estilo=null;
+function choose(i){ estilo=i; if(cur!==i) select(i,true); else renderStyle(); setTimeout(goPacotes,150); }
 function goPacotes(){ $('#pacotes').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}); }
-function pedidoLink(){ const s=S[cur]; return `https://wa.me/${WA}?text=${encodeURIComponent(`Olá, V2! Quero contratar o social media:\n• Estilo: ${s.n}\n• Pacote: ${plano.name} (R$ ${plano.price}/mês)`)}`; }
+function pedidoLink(){ const s=S[estilo]; return `https://wa.me/${WA}?text=${encodeURIComponent(`Olá, V2! Quero contratar o social media:\n• Estilo: ${s.n}\n• Pacote: ${plano.name} (R$ ${plano.price}/mês)`)}`; }
 function syncPedido(){
   const e=$('#enviar'), c=$('#cta'); if(!e) return;
-  if(plano){
-    $('#pPac').textContent=plano.name; $('#pPac').classList.remove('vazio');
-    $('#pVal').textContent=`R$ ${plano.price}`; $('#pVal').classList.remove('vazio');
-    e.href=pedidoLink(); e.removeAttribute('aria-disabled'); $('#enviarNota').textContent='Abre o WhatsApp da V2 com o pedido já escrito.';
-    $('#ctaPac').textContent=`Pacote: ${plano.name} · R$ ${plano.price}`; $('#ctaBtn').textContent='Enviar pedido →';
-    c.href=e.href; c.target='_blank'; c.rel='noopener';
+  const se = estilo===null ? null : S[estilo];
+  // passos do topo
+  $('#st1 b').textContent = se ? '✓' : '1'; $('#st2 b').textContent = plano ? '✓' : '2';
+  $('#st1').className = se ? 'ok' : 'now'; $('#st1v').textContent = se ? se.n : 'escolha abaixo';
+  $('#st2').className = plano ? 'ok' : (se ? 'now' : ''); $('#st2v').textContent = plano ? `${plano.name} · R$ ${plano.price}` : (se ? 'escolha abaixo' : 'depois do estilo');
+  // seção de pacotes
+  $('#v2sty').textContent = se ? se.n : 'Nenhum ainda'; $('#trocar').textContent = se ? 'Trocar estilo' : 'Escolher estilo';
+  $('#pEst').textContent = se ? se.n : 'Escolha acima'; $('#pEst').classList.toggle('vazio', !se);
+  $('#pPac').textContent = plano ? plano.name : 'Escolha acima'; $('#pPac').classList.toggle('vazio', !plano);
+  $('#pVal').textContent = plano ? `R$ ${plano.price}` : '–'; $('#pVal').classList.toggle('vazio', !plano);
+  const ok = se && plano;
+  if(ok){ e.href=pedidoLink(); e.removeAttribute('aria-disabled'); $('#enviarNota').textContent='Abre o WhatsApp da V2 com o pedido já escrito.'; }
+  else { e.href='#'; e.setAttribute('aria-disabled','true'); $('#enviarNota').textContent = !se ? 'Escolha um estilo para enviar.' : 'Escolha um pacote para enviar.'; }
+  // barra de baixo
+  c.removeAttribute('target');
+  if(!se || cur!==estilo && !plano){
+    $('#ctaSmall').textContent = se ? `Estilo escolhido: ${se.n}` : 'Passo 1 de 2';
+    $('#ctaPac').textContent = `Vendo: ${S[cur].n}`;
+    $('#ctaBtn').textContent = se ? 'Trocar para este' : 'Escolher este estilo';
+    c.href='#'; c.dataset.act='style';
+  } else if(!plano){
+    $('#ctaSmall').textContent = 'Passo 2 de 2'; $('#ctaPac').textContent = `Estilo: ${se.n} ✓`;
+    $('#ctaBtn').textContent = 'Escolher pacote ↓'; c.href='#pacotes'; c.dataset.act='plan';
   } else {
-    e.href='#pacotes'; e.setAttribute('aria-disabled','true');
-    $('#ctaPac').textContent='Pacote: escolha abaixo'; $('#ctaBtn').textContent='Escolher pacote ↓';
-    c.href='#pacotes'; c.removeAttribute('target');
+    $('#ctaSmall').textContent = 'Tudo pronto'; $('#ctaPac').textContent = `${se.n} + ${plano.name} · R$ ${plano.price}`;
+    $('#ctaBtn').textContent = 'Enviar pedido →'; c.href=e.href; c.target='_blank'; c.rel='noopener'; c.dataset.act='send';
   }
 }
 document.querySelectorAll('.v2-card').forEach(card=>{
@@ -504,15 +538,16 @@ document.querySelectorAll('.v2-card').forEach(card=>{
     if(on) $('#pedido').scrollIntoView({behavior:'smooth',block:'center'});
   };
 });
-$('#enviar').addEventListener('click',e=>{ if(!plano){ e.preventDefault(); goPacotes(); } });
-$('#cta').addEventListener('click',e=>{ if(!plano){ e.preventDefault(); goPacotes(); } });
+$('#enviar').addEventListener('click',e=>{ if(estilo===null){ e.preventDefault(); $('#tabs').scrollIntoView({behavior:'smooth',block:'center'}); } else if(!plano){ e.preventDefault(); goPacotes(); } });
+$('#cta').addEventListener('click',e=>{ const a=e.currentTarget.dataset.act; if(a==='style'){ e.preventDefault(); choose(cur); } else if(a==='plan'){ e.preventDefault(); goPacotes(); } });
+$('#pickBtn').onclick=()=>choose(cur);
+$('#nextBtn').onclick=()=>{ select((cur+1)%S.length,true); $('#tabs').scrollIntoView({block:'start'}); window.scrollBy(0,-60); };
 if('IntersectionObserver' in window){ new IntersectionObserver(es=>{ document.querySelector('.choose').classList.toggle('off', es[0].isIntersecting); },{threshold:.15}).observe($('#pedido')); }
-$('#trocar').onclick=()=>{ $('#tabs').scrollIntoView({behavior:'smooth',block:'center'}); };
-$('#howBtn').onclick = (e)=>{ e.preventDefault(); $('#como-funciona').scrollIntoView({behavior:'smooth'}); };
+$('#trocar').onclick=()=>{ document.querySelector('.passo').scrollIntoView({behavior:'smooth',block:'start'}); };
 
 const start = S.findIndex(s=>'#'+s.id===location.hash);
 cur = start>=0 ? start : 0;
-renderHL(); renderTabs(); renderStyle();
+renderTabs(); renderStyle();
 window.addEventListener('hashchange',()=>{const i=S.findIndex(s=>'#'+s.id===location.hash); if(i>=0&&i!==cur) select(i,true);});
 </script>
 </body>
