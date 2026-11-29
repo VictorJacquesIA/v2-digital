@@ -273,15 +273,28 @@ svg.i{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.9;stro
     </div>
   </header>
 
-  <section class="intro pad">
-    <div class="who"><span class="av-s"><img src="v2-symbol-white.svg" alt=""></span><span>V2 Digital · Social media</span></div>
-    <h1>Escolha o visual do seu Instagram</h1>
-    <p>São só 2 passos. Veja os 6 estilos, escolha o seu e depois o pacote do mês.</p>
-    <ol class="steps2" aria-label="Seu progresso">
-      <li id="st1" class="now" role="button" tabindex="0" onclick="document.querySelector('.passo').scrollIntoView({behavior:'smooth'})"><b>1</b><span>Estilo<small id="st1v">escolha abaixo</small></span></li>
-      <li id="st2" role="button" tabindex="0" onclick="document.getElementById('pacotes').scrollIntoView({behavior:'smooth'})"><b>2</b><span>Pacote<small id="st2v">depois do estilo</small></span></li>
-    </ol>
+  <section class="pad">
+    <div class="prof">
+      <div class="av"><div><img src="v2-symbol-white.svg" alt="V2 Digital"></div></div>
+      <div class="stats">
+        <div><b>6</b><span>estilos</span></div>
+        <div><b>3</b><span>pacotes</span></div>
+        <div><b>30</b><span>dias</span></div>
+      </div>
+    </div>
+    <div class="bio">
+      <b>V2 Digital · Social media</b><br>
+      <span class="cat">Pacote mensal de conteúdo</span><br>
+      Escolha a cara do seu Instagram. Toque num estilo abaixo para ver o feed, o carrossel e os stories.
+    </div>
+    <div class="btns">
+      <a class="btn red" id="waTop" href="#" target="_blank" rel="noopener">Falar no WhatsApp</a>
+      <a class="btn" href="#como-funciona" id="howBtn">Ver pacotes</a>
+    </div>
   </section>
+
+  <nav class="hl pad" id="hl" aria-label="Stories de cada estilo"></nav>
+
   <p class="passo pad"><b>Passo 1 de 2</b> · Toque num estilo para ver o feed dele</p>
   <div class="tabs pad" role="tablist" id="tabs" aria-label="Estilos"></div>
 
@@ -513,9 +526,9 @@ function syncPedido(){
   const e=$('#enviar'), c=$('#cta'); if(!e) return;
   const se = estilo===null ? null : S[estilo];
   // passos do topo
-  $('#st1 b').textContent = se ? '✓' : '1'; $('#st2 b').textContent = plano ? '✓' : '2';
+  if($('#st1')){ $('#st1 b').textContent = se ? '✓' : '1'; $('#st2 b').textContent = plano ? '✓' : '2';
   $('#st1').className = se ? 'ok' : 'now'; $('#st1v').textContent = se ? se.n : 'escolha abaixo';
-  $('#st2').className = plano ? 'ok' : (se ? 'now' : ''); $('#st2v').textContent = plano ? `${plano.name} · R$ ${plano.price}` : (se ? 'escolha abaixo' : 'depois do estilo');
+  $('#st2').className = plano ? 'ok' : (se ? 'now' : ''); $('#st2v').textContent = plano ? `${plano.name} · R$ ${plano.price}` : (se ? 'escolha abaixo' : 'depois do estilo'); }
   // seção de pacotes
   $('#v2sty').textContent = se ? se.n : 'Nenhum ainda'; $('#trocar').textContent = se ? 'Trocar estilo' : 'Escolher estilo';
   $('#pEst').textContent = se ? se.n : 'Escolha acima'; $('#pEst').classList.toggle('vazio', !se);
@@ -558,7 +571,9 @@ $('#trocar').onclick=()=>{ document.querySelector('.passo').scrollIntoView({beha
 
 const start = S.findIndex(s=>'#'+s.id===location.hash);
 cur = start>=0 ? start : 0;
-renderTabs(); renderStyle();
+renderHL(); renderTabs(); renderStyle();
+$('#waTop').href = waLink(null);
+$('#howBtn').onclick = (e)=>{ e.preventDefault(); goPacotes(); };
 window.addEventListener('hashchange',()=>{const i=S.findIndex(s=>'#'+s.id===location.hash); if(i>=0&&i!==cur) select(i,true);});
 </script>
 </body>
